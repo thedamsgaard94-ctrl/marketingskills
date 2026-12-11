@@ -1,0 +1,114 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "header",
+  "name": "Sidehoved",
+  "sections": {
+    "announcement": {
+      "type": "announcement-bar",
+      "settings": {
+        "show": true,
+        "text": "Originale reservedele • Personlig rådgivning • Priser ekskl. fragt"
+      }
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "menu": "main-menu",
+        "shortcut_parts": "reservedele",
+        "shortcut_parts_label": "Reservedele",
+        "shortcut_wheels": "alle-originale-faelge",
+        "shortcut_wheels_label": "Fælge",
+        "shortcut_tyres": "frontpage",
+        "shortcut_tyres_label": "Dæk",
+        "shortcut_sound": "byg-din-lydpakke",
+        "shortcut_sound_label": "Lydbygger",
+        "shortcut_steering": "byg-dit-rat",
+        "shortcut_steering_label": "Ratbygger"
+      }
+    },
+    "quick_access": {
+      "type": "pdparts-hurtig-adgang",
+      "blocks": {
+        "parts": {
+          "type": "shortcut",
+          "settings": {
+            "label": "Reservedele",
+            "collection": "reservedele",
+            "link": "/collections/reservedele",
+            "icon": "parts",
+            "highlight": false
+          }
+        },
+        "wheels": {
+          "type": "shortcut",
+          "settings": {
+            "label": "Fælge",
+            "collection": "alle-originale-faelge",
+            "link": "/collections/alle-originale-faelge",
+            "icon": "wheel",
+            "highlight": false
+          }
+        },
+        "tyres": {
+          "type": "shortcut",
+          "settings": {
+            "label": "Dæk",
+            "collection": "frontpage",
+            "link": "/collections/frontpage",
+            "icon": "tyre",
+            "highlight": false
+          }
+        },
+        "builder": {
+          "type": "shortcut",
+          "settings": {
+            "label": "Lydbygger",
+            "page": "byg-din-lydpakke",
+            "link": "/pages/byg-din-lydpakke",
+            "icon": "builder",
+            "highlight": true
+          }
+        },
+        "rat_builder": {
+          "type": "shortcut",
+          "settings": {
+            "label": "Ratbygger",
+            "page": "byg-dit-rat",
+            "link": "/pages/byg-dit-rat",
+            "icon": "steering",
+            "highlight": false
+          }
+        }
+      },
+      "block_order": [
+        "parts",
+        "wheels",
+        "tyres",
+        "builder",
+        "rat_builder"
+      ],
+      "settings": {
+        "show_desktop": false,
+        "home_only": false,
+        "nav_label": "Hurtig adgang til kategorier",
+        "show_freelance": true,
+        "freelance_page": "freelance",
+        "freelance_label": "Freelance"
+      },
+      "disabled": true
+    }
+  },
+  "order": [
+    "announcement",
+    "header",
+    "quick_access"
+  ]
+}

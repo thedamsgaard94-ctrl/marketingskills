@@ -1,0 +1,58 @@
+{% if page.handle == 'freelance' %}
+<section class="pfl-scope">
+  <div class="pfl-wrap">
+    <div class="pfl-scope-intro">
+      <h2>{{ section.settings.heading | escape }}</h2>
+      <div>{{ section.settings.intro }}</div>
+    </div>
+    <div class="pfl-service-list">
+      {% for block in section.blocks %}
+        <article class="pfl-service-row" {{ block.shopify_attributes }}>
+          <span class="pfl-service-number" aria-hidden="true">0{{ forloop.index }}</span>
+          <h3>{{ block.settings.heading | escape }}</h3>
+          <div>{{ block.settings.text }}</div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% schema %}
+{
+  "name": "Freelance – ydelser",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Overskrift",
+      "default": "Fra forarbejde til den sidste detalje."
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Introduktion",
+      "default": "<p>Opgaverne aftales ud fra jeres arbejdsgange, lakssystem og kvalitetskrav. Fokus er på den del af produktionen, hvor I har brug for ekstra hænder.</p>"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "service",
+      "name": "Ydelse",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Overskrift",
+          "default": "Autolakering"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Beskrivelse",
+          "default": "<p>Beskriv arbejdsopgaven.</p>"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

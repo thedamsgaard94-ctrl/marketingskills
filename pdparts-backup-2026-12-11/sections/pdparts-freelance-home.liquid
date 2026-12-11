@@ -1,0 +1,67 @@
+<section class="pfl-home">
+  <div class="pfl-wrap">
+    <div class="pfl-home-card">
+      {% if section.settings.image != blank %}
+        {{ section.settings.image | image_url: width: 1000 | image_tag: widths: '480, 750, 1000', sizes: '45vw', class: 'pfl-home-media', loading: 'lazy' }}
+      {% endif %}
+      <div>
+        <div class="pfl-kicker">{{ section.settings.kicker | escape }}</div>
+        <h2>{{ section.settings.heading | escape }}</h2>
+        {{ section.settings.intro }}
+      </div>
+      {% assign target = section.settings.page.url | default: section.settings.link | default: '/pages/freelance' %}
+      <a class="pfl-button" href="{{ target }}">{{ section.settings.cta | escape }} <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Freelance – forsidegenvej",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kategori",
+      "default": "Til autolakererier og skadecentre"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Overskrift",
+      "default": "Mangler I en autolakerer?"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Beskrivelse",
+      "default": "<p>Fleksibel freelancehjælp til professionelle lakafdelinger. Se mulighederne for et samarbejde.</p>"
+    },
+    {
+      "type": "text",
+      "id": "cta",
+      "label": "Knaptekst",
+      "default": "Se freelance-autolakering"
+    },
+    {
+      "type": "page",
+      "id": "page",
+      "label": "Landingsside"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Alternativt link"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Baggrundsfoto"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Freelance – forsidegenvej"
+    }
+  ]
+}
+{% endschema %}

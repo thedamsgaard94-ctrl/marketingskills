@@ -1,0 +1,182 @@
+{% if section.settings.home_only == false or request.page_type == 'index' or request.design_mode %}
+  <nav class="pd-quick-access{% unless section.settings.show_desktop %} pd-quick-access--mobile{% endunless %}" aria-label="{{ section.settings.nav_label | escape }}">
+    <ul class="page-width pd-quick-access__list" role="list">
+      {% assign freelance_url = section.settings.freelance_page.url | default: "/pages/freelance" %}
+      {% if section.settings.show_freelance != false %}
+        <li class="pd-quick-access__pinned">
+          <a class="pd-quick-access__item pd-quick-access__item--accent" href="{{ freelance_url | escape }}"{% if request.path == freelance_url %} aria-current="page"{% endif %}>
+            {% render "pdparts-quick-icon", icon: "paint" %}
+            <span>{{ section.settings.freelance_label | default: "Freelance" | escape }}</span>
+          </a>
+        </li>
+      {% endif %}
+      {% for block in section.blocks %}
+        {% liquid
+          assign destination = block.settings.collection.url
+          if destination == blank
+            assign destination = block.settings.page.url
+          endif
+          if destination == blank
+            assign destination = block.settings.link
+          endif
+        %}
+        {% if destination == freelance_url or destination == "/pages/freelance" or block.settings.label == "Freelance" %}
+          {% continue %}
+        {% endif %}
+        {% if destination != blank and block.settings.label != blank %}
+          <li {{ block.shopify_attributes }}>
+            <a class="pd-quick-access__item{% if block.settings.highlight %} pd-quick-access__item--accent{% endif %}" href="{{ destination | escape }}"{% if request.path == destination %} aria-current="page"{% endif %}>
+              {% render 'pdparts-quick-icon', icon: block.settings.icon %}
+              <span>{{ block.settings.label | escape }}</span>
+            </a>
+          </li>
+        {% endif %}
+      {% endfor %}
+    </ul>
+  </nav>
+{% endif %}
+{% stylesheet %}
+.pd-quick-access{background:var(--surface-inverse,#101820);color:var(--ink-inverse,#f4f6f8);border-top:1px solid rgba(255,255,255,.10);border-bottom:1px solid rgba(255,255,255,.12)}
+.pd-quick-access__list{display:flex;align-items:stretch;gap:8px;list-style:none;margin-block:0;padding-block:9px 10px;padding-inline:12px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--brand-orange,#f58220) transparent;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.pd-quick-access__list>li{flex:none;scroll-snap-align:start;min-width:0;margin:0;padding:0}
+.pd-quick-access__list>.pd-quick-access__pinned{position:sticky;left:0;z-index:3;background:var(--surface-inverse,#101820);box-shadow:4px 0 0 var(--surface-inverse,#101820)}
+.pd-quick-access__item{display:flex;align-items:center;gap:7px;min-height:44px;padding:8px 12px;border:1px solid rgba(255,255,255,.23);border-radius:var(--radius,9px);text-decoration:none;white-space:nowrap;font-size:14px;line-height:1.25;font-weight:650;color:var(--ink-inverse,#f4f6f8);background:#202c35}
+.pd-quick-access__item svg{width:20px;height:20px;flex:none;color:var(--brand-orange,#f58220)}
+.pd-quick-access__item--accent{background:var(--brand-orange,#f58220);color:var(--on-brand,#101820);border-color:var(--brand-orange,#f58220);font-weight:750}
+.pd-quick-access__item--accent svg{color:currentColor}
+.pd-quick-access__item[aria-current="page"]{box-shadow:inset 0 -2px var(--brand-orange,#f58220);border-color:var(--brand-orange,#f58220)}
+.pd-quick-access__item--accent[aria-current="page"]{box-shadow:inset 0 -2px var(--on-brand,#101820)}
+.pd-quick-access__item:focus-visible{outline:2px solid var(--brand-orange,#f58220);outline-offset:2px}
+@media(hover:hover) and (pointer:fine){.pd-quick-access__item:not(.pd-quick-access__item--accent):hover{background:#303f4b;border-color:var(--brand-orange,#f58220)}.pd-quick-access__item--accent:hover{background:#ff9f4e;color:#101820}}
+@media(min-width:991px){.pd-quick-access--mobile{display:none}.pd-quick-access__list{justify-content:center;padding-inline:16px}}
+@media(max-width:990px){
+  .pd-quick-access__list{width:100%;padding:8px 12px 9px;gap:6px;scroll-padding-inline:12px}
+  .pd-quick-access__item{flex-direction:column;justify-content:center;gap:4px;min-height:60px;min-width:64px;padding:6px 9px;font-size:14px;line-height:1.2}
+  .pd-quick-access__item svg{width:20px;height:20px}
+  .pd-quick-section:has(.pd-quick-access)+#MainContent .pdk-hero-inner{padding-top:12px}
+}
+{% endstylesheet %}
+{% schema %}
+{
+  "name": "PDParts – hurtig adgang",
+  "tag": "div",
+  "class": "pd-quick-section",
+  "enabled_on": {
+    "groups": [
+      "header"
+    ]
+  },
+  "settings": [
+    {"type":"checkbox","id":"show_freelance","label":"Vis fast freelancegenvej","default":true},
+    {"type":"page","id":"freelance_page","label":"Freelance-side"},
+    {"type":"text","id":"freelance_label","label":"Freelance-knaptekst","default":"Freelance"},
+    {
+      "type": "checkbox",
+      "id": "show_desktop",
+      "label": "Vis også på computer",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "home_only",
+      "label": "Vis kun på forsiden",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "nav_label",
+      "label": "Tilgængeligt navn",
+      "default": "Hurtig adgang til kategorier"
+    }
+  ],
+  "max_blocks": 12,
+  "blocks": [
+    {
+      "type": "shortcut",
+      "name": "Genvej",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Tekst",
+          "default": "Kategori"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Kollektion"
+        },
+        {
+          "type": "page",
+          "id": "page",
+          "label": "Side"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link (hvis side/kollektion ikke er valgt)"
+        },
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Ikon",
+          "options": [
+            {
+              "value": "parts",
+              "label": "Reservedele"
+            },
+            {
+              "value": "wheel",
+              "label": "Fælge"
+            },
+            {
+              "value": "tyre",
+              "label": "Dæk"
+            },
+            {
+              "value": "audio",
+              "label": "Billyd"
+            },
+            {
+              "value": "electric",
+              "label": "Tesla"
+            },
+            {
+              "value": "builder",
+              "label": "Lydbygger"
+            },
+            {
+              "value": "tool",
+              "label": "Udstyr"
+            },
+            {
+              "value": "paint",
+              "label": "Autolakering"
+            },
+            {
+              "value": "star",
+              "label": "Populære produkter"
+            },
+            {
+              "value": "steering",
+              "label": "Ratbygger"
+            }
+          ],
+          "default": "parts"
+        },
+        {
+          "type": "checkbox",
+          "id": "highlight",
+          "label": "Fremhæv genvej",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "PDParts – hurtig adgang"
+    }
+  ]
+}
+{% endschema %}

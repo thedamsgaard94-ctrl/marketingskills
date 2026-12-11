@@ -1,0 +1,92 @@
+{% if page.handle == 'freelance' %}
+<section id="freelance-kontakt" class="pfl-contact">
+  <div class="pfl-wrap pfl-contact-grid">
+    <div class="pfl-contact-copy">
+      <h2>{{ section.settings.heading | escape }}</h2>
+      {{ section.settings.intro }}
+      <div class="pfl-contact-links">
+        <a href="tel:{{ section.settings.phone | remove: ' ' | escape }}">{{ section.settings.phone | escape }}</a>
+        <a href="mailto:{{ section.settings.email | escape }}">{{ section.settings.email | escape }}</a>
+      </div>
+      <p>{{ section.settings.note | escape }}</p>
+    </div>
+    <div class="pfl-form-box">
+      <h3>{{ section.settings.form_heading | escape }}</h3>
+      {% assign form_id = 'FreelanceContact-' | append: section.id %}
+      {% form 'contact', id: form_id, class: 'pfl-form' %}
+        {% if form.posted_successfully? %}
+          <div class="pfl-form-success pfl-wide" role="status">{{ section.settings.success | escape }}</div>
+        {% endif %}
+        {% if form.errors %}
+          <div class="pfl-form-errors pfl-wide" role="alert">{{ form.errors | default_errors }}</div>
+        {% endif %}
+        <input type="hidden" name="contact[Henvendelse]" value="Freelance autolakering">
+        <label for="pfl-company-{{ section.id }}">{{ 'pdparts_freelance.company' | t }} *<input id="pfl-company-{{ section.id }}" name="contact[Virksomhed]" autocomplete="organization" required></label>
+        <label for="pfl-name-{{ section.id }}">{{ 'pdparts_freelance.name' | t }} *<input id="pfl-name-{{ section.id }}" name="contact[name]" autocomplete="name" value="{{ form.name | default: customer.name | escape }}" required></label>
+        <label for="pfl-email-{{ section.id }}">{{ 'pdparts_freelance.email' | t }} *<input id="pfl-email-{{ section.id }}" name="contact[email]" type="email" autocomplete="email" value="{{ form.email | default: customer.email | escape }}" required></label>
+        <label for="pfl-phone-{{ section.id }}">{{ 'pdparts_freelance.phone' | t }}<input id="pfl-phone-{{ section.id }}" name="contact[phone]" type="tel" autocomplete="tel" value="{{ form.phone | escape }}"></label>
+        <label for="pfl-location-{{ section.id }}">{{ 'pdparts_freelance.location' | t }}<input id="pfl-location-{{ section.id }}" name="contact[Arbejdssted]" autocomplete="address-level2"></label>
+        <label for="pfl-period-{{ section.id }}">{{ 'pdparts_freelance.period' | t }}<input id="pfl-period-{{ section.id }}" name="contact[Periode]"></label>
+        <label class="pfl-wide" for="pfl-body-{{ section.id }}">{{ 'pdparts_freelance.message' | t }} *<textarea id="pfl-body-{{ section.id }}" name="contact[body]" required rows="5">{{ form.body | escape }}</textarea></label>
+        <p class="pfl-wide">{{ 'pdparts_freelance.privacy' | t }} {% if shop.privacy_policy != blank %}<a href="{{ shop.privacy_policy.url }}" style="text-decoration:underline">{{ 'pdparts_freelance.privacy_link' | t }}</a>{% endif %}</p>
+        <button class="pfl-button pfl-wide" type="submit">{{ section.settings.button | escape }} <span aria-hidden="true">↗</span></button>
+      {% endform %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% schema %}
+{
+  "name": "Freelance – kontakt",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Overskrift",
+      "default": "Lad os tale om jeres næste opgave."
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Introduktion",
+      "default": "<p>Fortæl om jeres behov, arbejdssted og ønskede periode. Vi afklarer opgaver, tilgængelighed og pris sammen, inden I beslutter jer.</p>"
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Telefon",
+      "default": "+45 52 90 73 67"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "E-mail",
+      "default": "info@pdparts.dk"
+    },
+    {
+      "type": "text",
+      "id": "note",
+      "label": "Note",
+      "default": "PDParts · CVR 44800640 · Uforpligtende erhvervsforespørgsel"
+    },
+    {
+      "type": "text",
+      "id": "form_heading",
+      "label": "Formularoverskrift",
+      "default": "Forespørg på freelance-autolakering"
+    },
+    {
+      "type": "text",
+      "id": "button",
+      "label": "Send-knap",
+      "default": "Send forespørgsel"
+    },
+    {
+      "type": "text",
+      "id": "success",
+      "label": "Kvittering",
+      "default": "Tak for jeres forespørgsel. Vi vender tilbage med en afklaring."
+    }
+  ]
+}
+{% endschema %}

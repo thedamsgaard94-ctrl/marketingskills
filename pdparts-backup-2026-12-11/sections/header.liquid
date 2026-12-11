@@ -1,0 +1,87 @@
+{% liquid
+  assign parts_url = collections['reservedele'].url | default: '/collections/reservedele'
+  assign contact_url = pages.contact.url | default: '/pages/contact'
+  assign wheels_url = collections['alle-originale-faelge'].url
+  assign tyres_url = collections.frontpage.url
+  assign primary_menu = section.settings.menu
+  if primary_menu == blank
+    assign primary_menu = linklists['main-menu']
+  endif
+  assign parts_in_menu = false
+  for menu_link in primary_menu.links
+    if menu_link.url == parts_url
+      assign parts_in_menu = true
+    endif
+  endfor
+%}
+<header class="site-header" data-header>
+  <div class="page-width header-main">
+    <button class="mobile-toggle pdp-menu-trigger" type="button" data-menu-toggle aria-controls="MobileMenu-{{ section.id }}" aria-expanded="false" aria-label="{{ 'pdparts_navigation.open_menu' | t }}">{% render 'pdparts-nav-icon', icon: 'menu' %}</button>
+    <a href="{{ routes.root_url }}" class="logo" aria-label="{{ 'pdparts_navigation.home' | t }}">{% if section.settings.logo %}{{ section.settings.logo | image_url: width: 440 | image_tag: class: 'logo-image', widths: '220,330,440', alt: 'PDParts' }}{% else %}PD<span>Parts</span>{% endif %}</a>
+    <form class="header-search" action="{{ routes.search_url }}" method="get" role="search">
+      <label class="visually-hidden" for="HeaderSearch-{{ section.id }}">{{ 'pdparts_navigation.search_label' | t }}</label>
+      <input id="HeaderSearch-{{ section.id }}" class="field" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'pdparts_navigation.search_placeholder' | t }}" required>
+      <input type="hidden" name="type" value="product"><input type="hidden" name="options[prefix]" value="last"><button class="button button--dark" type="submit">{{ 'pdparts_navigation.search' | t }}</button>
+    </form>
+    <div class="header-actions"><a class="hide-mobile" href="tel:{{ settings.phone | remove: ' ' | escape }}">{{ settings.phone | escape }}</a><a href="{{ routes.cart_url }}" aria-label="{{ 'pdparts_navigation.cart_count' | t: count: cart.item_count }}">{{ 'pdparts_navigation.cart' | t }} ({{ cart.item_count }})</a></div>
+  </div>
+  <nav class="header-nav" aria-label="{{ 'pdparts_navigation.main_menu' | t }}"><ul class="page-width pdp-nav">
+    <li><details class="pdp-menu"><summary>{{ 'pdparts_navigation.parts' | t }} <span aria-hidden="true">⌄</span></summary>{% render 'parts-navigation' %}</details></li>
+    {% for link in primary_menu.links %}
+      {% unless link.url == parts_url or link.url == contact_url %}
+        {% if link.url == routes.root_url and link.links == blank %}{% continue %}{% endif %}
+        <li>{% if link.links != blank %}<details class="pdp-menu"><summary>{{ link.title | escape }} <span aria-hidden="true">⌄</span></summary>{% render 'navigation-children', parent: link %}</details>{% else %}<a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>{% endif %}</li>
+      {% endunless %}
+    {% endfor %}
+    <li class="vw-nav-entry">{% render 'pdparts-vw-menu' %}</li>
+    <li class="pdp-nav-help"><a href="{{ contact_url }}">{% render 'pdparts-nav-icon', icon: 'help' %}{{ 'pdparts_vw.contact' | t }}</a></li>
+  </ul></nav>
+  <nav class="pdp-quick-strip" aria-label="{{ 'pdparts_navigation.shortcuts' | t }}"><div class="page-width pdp-quick-strip-inner">
+    <a class="vw-quick-home" href="{{ collections.vw.url }}">{{ 'pdparts_vw.universe' | t }}</a><a class="vw-quick-link" href="{{ collections['volkswagen-faelge'].url }}">{{ 'pdparts_vw.wheels_short' | t }} · 16–22″</a><a class="vw-quick-link" href="{{ collections['volkswagen-brugte-reservedele'].url }}">{{ 'pdparts_vw.nav_models' | t }}</a><span class="pd-car-chip"><a href="{{ parts_url }}" class="pdp-quick-primary" data-pd-car-link>{% render 'pdparts-nav-icon', icon: 'car' %}<span class="pd-car-chip__pre">{{ 'pdparts_garage.my_car' | t }}</span><span data-pd-car-label data-pd-default="{{ 'pdparts_navigation.find_parts' | t | escape }}">{{ 'pdparts_navigation.find_parts' | t }}</span></a><button type="button" class="pd-car-clear" data-pd-car-clear hidden aria-label="{{ 'pdparts_garage.forget' | t | escape }}">×</button></span>
+    {% if wheels_url != blank %}<a href="{{ wheels_url }}">{% render 'pdparts-nav-icon', icon: 'wheel' %}{{ 'pdparts_navigation.wheels' | t }}</a>{% endif %}
+    <a href="{{ contact_url }}?product={{ 'pdparts_navigation.installation_request' | t | url_encode }}">{% render 'pdparts-nav-icon', icon: 'tool' %}{{ 'pdparts_navigation.installation' | t }}</a>
+    {% if collections.frontpage != blank %}<a href="{{ collections.frontpage.url }}">{% render 'pdparts-nav-icon', icon: 'wheel' %}{{ 'pdparts_navigation.tyres' | t }}</a>{% endif %}
+    <a href="{{ contact_url }}">{% render 'pdparts-nav-icon', icon: 'help' %}{{ 'pdparts_navigation.fitment_help' | t }}</a>
+  </div></nav>
+</header>
+{% render 'pdparts-header-shortcuts', primary_menu: primary_menu, section: section %}
+<dialog class="pdp-mobile-dialog" id="MobileMenu-{{ section.id }}" data-mobile-menu aria-labelledby="MobileMenuTitle-{{ section.id }}">
+  <div class="mobile-menu-head"><strong id="MobileMenuTitle-{{ section.id }}">PD<span class="accent">Parts</span><small>{{ 'pdparts_navigation.menu_subtitle' | t }}</small></strong><button class="mobile-toggle" type="button" data-menu-close aria-label="{{ 'pdparts_navigation.close_menu' | t }}" autofocus>{% render 'pdparts-nav-icon', icon: 'close' %}</button></div>
+  <div class="pdp-mobile-content">
+    <form class="pdp-menu-search" action="{{ routes.search_url }}" method="get" role="search">
+      <label class="visually-hidden" for="MenuSearch-{{ section.id }}">{{ 'pdparts_navigation.search_label' | t }}</label>
+      <input id="MenuSearch-{{ section.id }}" class="field" type="search" name="q" data-menu-search value="{{ search.terms | escape }}" placeholder="{{ 'pdparts_navigation.search_placeholder' | t }}" required>
+      <input type="hidden" name="type" value="product"><input type="hidden" name="options[prefix]" value="last"><button type="submit" aria-label="{{ 'pdparts_navigation.search' | t }}">{% render 'pdparts-nav-icon', icon: 'search' %}</button>
+    </form>
+    <a class="pdp-menu-parts button button--dark" href="{{ parts_url }}">{% render 'pdparts-nav-icon', icon: 'car' %}{{ 'pdparts_navigation.find_parts' | t }}<span aria-hidden="true">→</span></a>
+    <div class="vw-mobile-entry">{% render 'pdparts-vw-menu' %}</div><nav class="pdp-menu-quick" aria-label="{{ 'pdparts_navigation.shortcuts' | t }}">
+      {% if wheels_url != blank %}<a href="{{ wheels_url }}">{% render 'pdparts-nav-icon', icon: 'wheel' %}<span>{{ 'pdparts_navigation.wheels' | t }}</span></a>{% endif %}
+      {% if tyres_url != blank %}<a href="{{ tyres_url }}">{% render 'pdparts-nav-icon', icon: 'wheel' %}<span>{{ 'pdparts_navigation.tyres' | t }}</span></a>{% endif %}
+      <a href="{{ contact_url }}">{% render 'pdparts-nav-icon', icon: 'help' %}<span>{{ 'pdparts_vw.contact' | t }}</span></a>
+    </nav>
+    <nav aria-label="{{ 'pdparts_navigation.mobile_menu' | t }}">
+      <h2 class="pdp-menu-label">{{ 'pdparts_navigation.other_categories' | t }}</h2>
+      <ul class="pdp-mobile-list">
+        {% if parts_url != blank and parts_in_menu == false %}<li><a href="{{ parts_url }}">{{ 'pdparts_navigation.parts' | t }} <span aria-hidden="true">→</span></a></li>{% endif %}
+        {% for link in primary_menu.links %}
+          <li>{% if link.links != blank and link.url != parts_url %}<details class="pdp-mobile-category"{% if link.url == collections.tesla.url %} data-tesla-menu{% endif %}><summary>{{ link.title | escape }}{% render 'pdparts-nav-icon', icon: 'chevron' %}</summary><a class="pdp-menu-view-all" href="{{ link.url }}">{{ 'pdparts_navigation.view_range' | t }} <span aria-hidden="true">→</span></a>{% render 'pdparts-mobile-links', links: link.links %}</details>{% else %}<a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>{% endif %}</li>
+        {% endfor %}
+      </ul>
+    </nav>
+    <div class="pdp-menu-help"><strong>{{ 'pdparts_navigation.need_help' | t }}</strong><p>{{ 'pdparts_navigation.help_description' | t }}</p><div><a href="{{ contact_url }}">{{ 'pdparts_vw.contact' | t }} <span aria-hidden="true">→</span></a><a href="tel:{{ settings.phone | remove: ' ' | escape }}">{% render 'pdparts-nav-icon', icon: 'phone' %}{{ settings.phone | escape }}</a></div></div>
+  </div>
+</dialog>
+<nav class="pdp-mobile-dock" aria-label="{{ 'pdparts_navigation.mobile_shortcuts' | t }}">
+  <button type="button" data-menu-toggle aria-controls="MobileMenu-{{ section.id }}" aria-expanded="false">{% render 'pdparts-nav-icon', icon: 'menu' %}<span>{{ 'pdparts_navigation.menu' | t }}</span></button>
+  <a class="pdp-dock-parts" href="{{ parts_url }}" data-pd-car-link>{% render 'pdparts-nav-icon', icon: 'car' %}<span data-pd-dock-label>{{ 'pdparts_navigation.find_parts_short' | t }}</span></a>
+  <button type="button" data-menu-toggle data-menu-focus-search aria-controls="MobileMenu-{{ section.id }}" aria-expanded="false">{% render 'pdparts-nav-icon', icon: 'search' %}<span>{{ 'pdparts_navigation.search' | t }}</span></button>
+  <a href="{{ contact_url }}">{% render 'pdparts-nav-icon', icon: 'help' %}<span>{{ 'pdparts_vw.contact' | t }}</span></a>
+  <a href="{{ routes.cart_url }}" aria-label="{{ 'pdparts_navigation.cart_count' | t: count: cart.item_count }}">{% render 'pdparts-nav-icon', icon: 'cart' %}<span>{{ 'pdparts_navigation.cart' | t }}{% if cart.item_count > 0 %}<b class="pdp-dock-count">{{ cart.item_count }}</b>{% endif %}</span></a>
+</nav>
+{% render 'pdparts-navigation-styles' %}
+{% schema %}
+{"name":"Sidehoved","settings":[{"type":"image_picker","id":"logo","label":"Logo"},{"type":"link_list","id":"menu","label":"Hovedmenu","default":"main-menu"},{"type":"header","content":"Mobilgenveje"},{"type":"collection","id":"shortcut_parts","label":"Reservedele"},{"type":"text","id":"shortcut_parts_label","label":"Reservedele: knaptekst","default":"Reservedele"},{"type":"collection","id":"shortcut_wheels","label":"Fælge"},{"type":"text","id":"shortcut_wheels_label","label":"Fælge: knaptekst","default":"Fælge"},{"type":"collection","id":"shortcut_tyres","label":"Dæk"},{"type":"text","id":"shortcut_tyres_label","label":"Dæk: knaptekst","default":"Dæk"},{"type":"page","id":"shortcut_sound","label":"Lydbygger"},{"type":"text","id":"shortcut_sound_label","label":"Lydbygger: knaptekst","default":"Lydbygger"},{"type":"page","id":"shortcut_steering","label":"Ratbygger"},{"type":"text","id":"shortcut_steering_label","label":"Ratbygger: knaptekst","default":"Ratbygger"}],"presets":[{"name":"Sidehoved"}]}
+{% endschema %}
+
+
+

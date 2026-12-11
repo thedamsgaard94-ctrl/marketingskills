@@ -1,0 +1,201 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "kodenavn": {
+      "type": "pdparts-kodenavn-hero",
+      "settings": {
+        "show_urus": true,
+        "spin_sheet_1": "shopify://shop_images/urus-360-1.jpg",
+        "spin_sheet_2": "shopify://shop_images/urus-360-2.jpg",
+        "spin_sheet_3": "shopify://shop_images/urus-360-3.jpg"
+      }
+    },
+    "kategorier": {
+      "type": "pdparts-kategori-tavle",
+      "settings": {
+        "heading": "Find delen efter kategori",
+        "anchor_id": "reservedele"
+      },
+      "blocks": {
+        "faelge": {
+          "type": "category",
+          "settings": {
+            "title": "Originale fælge",
+            "note": "Komplette sæt til VW, BMW, Mercedes m.fl.",
+            "collection": "alle-originale-faelge"
+          }
+        },
+        "lygter": {
+          "type": "category",
+          "settings": {
+            "title": "Lygter",
+            "note": "For- og baglygter",
+            "link": "/search?type=product&q=lygter%20OR%20blinklys"
+          }
+        },
+        "bremser": {
+          "type": "category",
+          "settings": {
+            "title": "Bremser",
+            "note": "Kalibre, skiver og sæt",
+            "link": "/search?type=product&q=bremse*"
+          }
+        },
+        "interior": {
+          "type": "category",
+          "settings": {
+            "title": "Rat og interiør",
+            "note": "Rat, gearskifter og pedaler",
+            "link": "/search?type=product&q=rat%20OR%20gearskifter%20OR%20pedals%C3%A6t"
+          }
+        },
+        "navigation": {
+          "type": "category",
+          "settings": {
+            "title": "Navigation",
+            "note": "Discover Pro og MIB",
+            "collection": "vw-navigation"
+          }
+        },
+        "udstoedning": {
+          "type": "category",
+          "settings": {
+            "title": "Udstødning",
+            "note": "Originale systemer",
+            "collection": "udstodninger"
+          }
+        },
+        "passat": {
+          "type": "category",
+          "settings": {
+            "title": "Dæk",
+            "note": "Sommer-, vinter- og helårsdæk",
+            "collection": "frontpage"
+          }
+        },
+        "tesla": {
+          "type": "category",
+          "settings": {
+            "title": "Tesla-tilbehør",
+            "note": "Model 3, Y, S og X",
+            "collection": "tesla"
+          }
+        }
+      },
+      "block_order": [
+        "faelge",
+        "lygter",
+        "bremser",
+        "interior",
+        "navigation",
+        "udstoedning",
+        "passat",
+        "tesla"
+      ]
+    },
+    "bestsellers": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "På tværs af sortimentet",
+        "heading": "Mest solgte",
+        "collection": "mest-solgte",
+        "button_label": "Se hele udvalget",
+        "button_link": "/collections/mest-solgte",
+        "limit": 4
+      }
+    },
+    "help": {
+      "type": "pdparts-service",
+      "settings": {}
+    },
+    "black_weekend": {
+      "type": "pdparts-black-weekend",
+      "settings": {
+        "enabled": true,
+        "end_at": "2026-11-30T00:00:00+01:00",
+        "dates": "27.–29. november 2026",
+        "heading_first": "BLACK",
+        "heading_second": "WEEKEND",
+        "subtitle": "Spar op til 20 % som nyhedsbrevstilmeldt.",
+        "form_heading": "Få adgang til tilbuddene",
+        "email_label": "Din e-mailadresse",
+        "placeholder": "navn@eksempel.dk",
+        "consent": "Ved tilmelding accepterer du at modtage PDParts’ nyheder og tilbud om bildele, fælge, dæk og tilbehør via e-mail. Du kan altid afmelde dig.",
+        "privacy_label": "Privatlivspolitik",
+        "button": "Tilmeld mig nyhedsbrevet",
+        "success": "Tak for din tilmelding! Bekræft din e-mail, hvis du modtager en bekræftelsesmail, og brug samme e-mail ved betaling.",
+        "terms": "Gælder nyhedsbrevstilmeldte 27.–29. november. Brug samme e-mail ved betaling. Rabatten trækkes automatisk på de omfattede varer. Gælder ikke fragt."
+      },
+      "blocks": {
+        "parts": {
+          "type": "offer",
+          "settings": {
+            "discount": "20 %",
+            "label": "Reservedele",
+            "collection": "reservedele",
+            "link": "/collections/reservedele",
+            "artwork": "brakes"
+          }
+        },
+        "wheels": {
+          "type": "offer",
+          "settings": {
+            "discount": "15 %",
+            "label": "Fælge",
+            "collection": "alle-originale-faelge",
+            "link": "/collections/alle-originale-faelge",
+            "artwork": "wheel"
+          }
+        },
+        "tyres": {
+          "type": "offer",
+          "settings": {
+            "discount": "5 %",
+            "label": "Vinterdæk",
+            "collection": "vinterdaek",
+            "link": "/collections/vinterdaek",
+            "artwork": "tyre"
+          }
+        },
+        "tesla": {
+          "type": "offer",
+          "settings": {
+            "discount": "15 %",
+            "label": "Tesla-tilbehør",
+            "collection": "tesla",
+            "link": "/collections/tesla",
+            "artwork": "tesla"
+          }
+        }
+      },
+      "block_order": [
+        "parts",
+        "wheels",
+        "tyres",
+        "tesla"
+      ]
+    },
+    "freelance": {
+      "type": "pdparts-freelance-home",
+      "settings": {
+        "page": "freelance"
+      }
+    }
+  },
+  "order": [
+    "kodenavn",
+    "freelance",
+    "kategorier",
+    "black_weekend",
+    "bestsellers",
+    "help"
+  ]
+}

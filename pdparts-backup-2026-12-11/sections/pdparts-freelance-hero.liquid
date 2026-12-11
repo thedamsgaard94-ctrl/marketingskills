@@ -1,0 +1,75 @@
+{% if page.handle == 'freelance' %}
+<section class="pfl-hero">
+  <div class="pfl-wrap pfl-hero-grid">
+    <div class="pfl-hero-copy">
+      <div class="pfl-kicker">{{ section.settings.kicker | escape }}</div>
+      <h1>{{ section.settings.heading | escape }}</h1>
+      <div class="pfl-hero-intro">{{ section.settings.intro }}</div>
+      <div class="pfl-actions">
+        <a class="pfl-button" href="#freelance-kontakt">{{ section.settings.cta | escape }} <span aria-hidden="true">↗</span></a>
+        <a class="pfl-button pfl-button--outline" href="tel:{{ section.settings.phone | remove: ' ' | escape }}">{{ section.settings.phone_label | escape }}</a>
+      </div>
+    </div>
+    <div class="pfl-visual">
+      {% if section.settings.image != blank %}
+        {{ section.settings.image | image_url: width: 1400 | image_tag: widths: '480, 750, 1000, 1400', sizes: '(max-width: 850px) 100vw, 48vw', loading: 'eager', fetchpriority: 'high' }}
+      {% endif %}
+      <div class="pfl-visual-note">{{ section.settings.visual_note | escape }}</div>
+    </div>
+  </div>
+</section>
+{% endif %}
+{% schema %}
+{
+  "name": "Freelance – introduktion",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kategori",
+      "default": "Freelance-autolakerer · B2B"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Overskrift",
+      "default": "Når finish ikke er til forhandling."
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Introduktion",
+      "default": "<p>Fleksibel freelance-autolakering til professionelle lakafdelinger, skadecentre og karrosseriværksteder. Ekstra kapacitet, når jeres produktion har brug for det.</p>"
+    },
+    {
+      "type": "text",
+      "id": "cta",
+      "label": "Knaptekst",
+      "default": "Forespørg på en periode"
+    },
+    {
+      "type": "text",
+      "id": "phone",
+      "label": "Telefon",
+      "default": "+45 52 90 73 67"
+    },
+    {
+      "type": "text",
+      "id": "phone_label",
+      "label": "Telefonknap",
+      "default": "Ring direkte"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Foto fra lakarbejdet"
+    },
+    {
+      "type": "text",
+      "id": "visual_note",
+      "label": "Billedtekst",
+      "default": "Autolakering · Forarbejde · Finish"
+    }
+  ]
+}
+{% endschema %}
