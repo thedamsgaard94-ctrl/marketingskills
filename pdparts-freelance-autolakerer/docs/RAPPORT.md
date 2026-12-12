@@ -111,7 +111,7 @@ INP kan ikke måles i Lighthouse. TBT er en lab-indikator for det. Den reelle IN
 2. **Ingen feltdata:** Der findes ingen CrUX- eller Shopify Web performance-data endnu. Alle performance-tal er lab-tal fra den lokale preview, og Shopify-hosting med CDN vil give andre tal.
 3. **Pixel og tags er ikke installeret.** Custom pixlen skal indsættes manuelt med jeres GA4-, Google Ads- og Meta-ID'er. Der findes ingen konverteringer i annonceplatformene endnu.
 4. **Ingen annoncer oprettet og ingen penge brugt.** Alt i `marketing/` er klar til opsætning efter din godkendelse.
-5. **Kontaktformularen** bruger Shopifys `contact`-formular. Henvendelser går til butikkens kontakt-e-mail (Indstillinger › Butiksoplysninger). Shopify kan vise hCaptcha. Den reelle indsendelse er ikke testet med en rigtig henvendelse. Send én testforespørgsel.
+5. **Kontaktformularen** bruger Shopifys `contact`-formular. Henvendelser går til butikkens kontakt-e-mail (Indstillinger › Butiksoplysninger). Shopify kan vise hCaptcha. **Testet og virker (12.12.2026):** Henvendelser går til butikkens afsender-e-mail info@pdparts.dk. Den videresendes hos DanDomain til ejerens egen indbakke. Hvis afsender-e-mailen ændres i Shopify, skal denne kæde tjekkes igen.
 6. **E-mail på siden:** Feltet i *Kampagne: kontakt* er tomt med vilje. Udfyld det i Theme Editor, hvis en e-mailadresse skal vises.
 7. **Musik:** Der var ingen kommercielt licenseret musik i materialet, så alle videoer er uden lyd.
 8. **Billedkvalitet:** Se kreativ direktør ovenfor. Der er ikke opskaleret med AI og ikke retoucheret.
@@ -124,6 +124,6 @@ INP kan ikke måles i Lighthouse. TBT er en lab-indikator for det. Den reelle IN
 1. ~~Publicér temaversionen.~~ Udført 12.12.2026.
 2. ~~Sæt siden til Synlig.~~ Udført 12.12.2026.
 3. Rediger fremover i Theme Editor: Online Store › Temaer › *PDParts2022* › Tilpas › Sider › *page.freelance-autolakerer*.
-4. Send en testforespørgsel, og kontrollér mailen. Den skal indeholde Henvendelse, Hero-version, Kilde og de valgte opgavetyper.
+4. ~~Send en testforespørgsel.~~ Udført 12.12.2026. Kontrollér fremover, at mailen Den skal indeholde Henvendelse, Hero-version, Kilde og de valgte opgavetyper.
 5. Indsæt custom pixlen (se `docs/maaleplan.md`), og test hændelserne.
 6. Opret annoncer efter `marketing/`. Sæt budget først, når du har besluttet det.
