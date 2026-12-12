@@ -19,12 +19,13 @@
       {%- assign b = block.settings -%}
       {%- assign key = b.key | handleize -%}
       {%- assign nimg = 0 -%}
+      {%- assign cover_alt = b.cover.alt | default: b.title | append: '' -%}
       {%- for i in (1..6) -%}{%- assign ik = 'image' | append: i -%}{%- if b[ik] != blank -%}{%- assign nimg = nimg | plus: 1 -%}{%- endif -%}{%- endfor -%}
       <li data-fla-project="{{ key }}" data-title="{{ b.title | escape }}" data-sub="{{ b.sub | escape }}" data-note="{{ b.note | escape }}" data-href="{{ b.link }}" {{ block.shopify_attributes }}>
         <a class="fla-card" href="{{ b.link | default: '#fla-projekter' }}" data-fla-open>
           <div class="fla-card__img">
             {%- if b.cover != blank -%}
-              {{ b.cover | image_url: width: 920 | image_tag: loading: 'lazy', widths: '360, 560, 740, 920', sizes: '(min-width: 1280px) 460px, (min-width: 641px) 31vw, 82vw', alt: b.cover.alt }}
+              {{ b.cover | image_url: width: 920 | image_tag: loading: 'lazy', widths: '360, 560, 740, 920', sizes: '(min-width: 1280px) 460px, (min-width: 641px) 31vw, 82vw', alt: cover_alt }}
             {%- endif -%}
             <span class="fla-card__shine" aria-hidden="true"></span>
             <span class="fla-card__no" aria-hidden="true">P/{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
@@ -42,14 +43,14 @@
         {%- if steps.size > 0 -%}<ul class="fla-card__steps" aria-label="Arbejdstrin">{%- for st in steps -%}<li>{{ st | strip | escape }}</li>{%- endfor -%}</ul>{%- endif -%}
         {%- if b.link != blank -%}<a class="fla-card__more" href="{{ b.link }}">{{ s.more_label | escape }} {% render 'fla-icon', icon: 'arrow' %}</a>{%- endif -%}
         <template>
-          <div class="fla-lb__slide">{{ b.cover | image_url: width: 1800 | image_tag: loading: 'lazy', widths: '800, 1200, 1800', sizes: '100vw', alt: b.cover.alt }}</div>
+          <div class="fla-lb__slide">{{ b.cover | image_url: width: 1800 | image_tag: loading: 'lazy', widths: '800, 1200, 1800', sizes: '100vw', alt: cover_alt }}</div>
           {%- if b.video != blank -%}
             {%- capture vurl -%}{%- render 'fla-video-src', video: b.video, max: 1080 -%}{%- endcapture -%}
             <div class="fla-lb__slide"><video controls playsinline preload="metadata" {% if b.video.preview_image %}poster="{{ b.video.preview_image | image_url: width: 1280 }}"{% endif %} aria-label="{{ b.video.alt | default: b.title | escape }}"><source src="{{ vurl | strip }}" type="video/mp4"></video></div>
           {%- endif -%}
           {%- for i in (1..6) -%}
             {%- assign ik = 'image' | append: i -%}
-            {%- if b[ik] != blank -%}<div class="fla-lb__slide">{{ b[ik] | image_url: width: 1800 | image_tag: loading: 'lazy', widths: '800, 1200, 1800', sizes: '100vw', alt: b[ik].alt }}</div>{%- endif -%}
+            {%- if b[ik] != blank -%}{%- assign img_alt = b[ik].alt | default: b.title | append: '' -%}{%- if b[ik].alt == blank -%}{%- assign img_alt = img_alt | append: ' – billede ' | append: i -%}{%- endif -%}<div class="fla-lb__slide">{{ b[ik] | image_url: width: 1800 | image_tag: loading: 'lazy', widths: '800, 1200, 1800', sizes: '100vw', alt: img_alt }}</div>{%- endif -%}
           {%- endfor -%}
         </template>
       </li>

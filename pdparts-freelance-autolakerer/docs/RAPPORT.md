@@ -6,7 +6,7 @@
 
 | Del | Status | Placering |
 |---|---|---|
-| **Kampagneside i Shopify** | Ligger i live-temaet *PDParts2022* som gemt, **ikke publiceret** version. Siden `/pages/freelance-autolakerer` er oprettet som **skjult**. | `shopify/` (kildefiler, identiske med temaet; md5 kontrolleret) |
+| **Kampagneside i Shopify** | **Live siden 12.12.2026.** Temaet *PDParts2022* er publiceret, og siden `/pages/freelance-autolakerer` er synlig. | `shopify/` (kildefiler, identiske med temaet; md5 kontrolleret) |
 | **Preview** | Lokal gengivelse af de rigtige Liquid-filer. I Shopify kan siden ses med `theme_screenshot` på `/pages/freelance?view=freelance-autolakerer`; den visning er noindex. | `preview/index.html` (+ `index-success.html`, `index-error.html`) |
 | **Medier** | Hero-film 4:5 (13,8 s, uden lyd), plakatbillede, beskæringer fra egne fotos og film. Uploadet til Shopify Files. | `preview/media/` |
 | **Annoncevideoer** | 6 s, 3 × 15 s og 30 s i både 9:16 og 4:5. Uden lyd. | `marketing/video/` |
@@ -106,13 +106,12 @@ INP kan ikke måles i Lighthouse. TBT er en lab-indikator for det. Den reelle IN
 
 ## 4. Begrænsninger og åbne punkter
 
-1. **Intet er publiceret.** Temaversionen er gemt, men ikke publiceret, og siden er skjult. Det kræver din godkendelse at:
-   - publicere temaet, så de nye filer kommer ud. Det publicerer også andre ventende ændringer i live-temaet, hvis der er nogen.
-   - sætte siden til synlig.
+1. **Publiceret 12.12.2026** efter din godkendelse. Kontrolleret live: siden, forsiden og kurven svarer HTTP 200. Siden har korrekt title, canonical og FAQ-data og ingen noindex. Alle 76 billeder har alt-tekst. Efter udgivelsen fandt Lighthouse billeder uden alt-tekst på projektkortene. Det er rettet med en fallback til projektets titel og publiceret.
+   - **Lighthouse mod live-URL (lab):** mobil 88/95/96/92 og desktop 96/95/96/92 (Perf/A11y/BP/SEO). Tallene er målt fra et sandkassemiljø, hvor cdn.shopify.com og tredjepartsdomæner var blokeret. De er derfor ikke retvisende; konsolfejlene var netværksblokeringer. Se `docs/lighthouse/live-*`. Brug PageSpeed Insights for rigtige tal.
 2. **Ingen feltdata:** Der findes ingen CrUX- eller Shopify Web performance-data endnu. Alle performance-tal er lab-tal fra den lokale preview, og Shopify-hosting med CDN vil give andre tal.
 3. **Pixel og tags er ikke installeret.** Custom pixlen skal indsættes manuelt med jeres GA4-, Google Ads- og Meta-ID'er. Der findes ingen konverteringer i annonceplatformene endnu.
 4. **Ingen annoncer oprettet og ingen penge brugt.** Alt i `marketing/` er klar til opsætning efter din godkendelse.
-5. **Kontaktformularen** bruger Shopifys `contact`-formular. Henvendelser går til butikkens kontakt-e-mail (Indstillinger › Butiksoplysninger). Shopify kan vise hCaptcha. Den reelle indsendelse er ikke testet på den live butik, fordi siden er skjult; send én testforespørgsel efter publicering.
+5. **Kontaktformularen** bruger Shopifys `contact`-formular. Henvendelser går til butikkens kontakt-e-mail (Indstillinger › Butiksoplysninger). Shopify kan vise hCaptcha. Den reelle indsendelse er ikke testet med en rigtig henvendelse. Send én testforespørgsel.
 6. **E-mail på siden:** Feltet i *Kampagne: kontakt* er tomt med vilje. Udfyld det i Theme Editor, hvis en e-mailadresse skal vises.
 7. **Musik:** Der var ingen kommercielt licenseret musik i materialet, så alle videoer er uden lyd.
 8. **Billedkvalitet:** Se kreativ direktør ovenfor. Der er ikke opskaleret med AI og ikke retoucheret.
@@ -122,9 +121,9 @@ INP kan ikke måles i Lighthouse. TBT er en lab-indikator for det. Den reelle IN
 
 ## 5. Sådan går siden live
 
-1. Se siden i Theme Editor: Online Store › Temaer › *PDParts2022* › Tilpas › Sider › *page.freelance-autolakerer*.
-2. Godkend designet, og publicér temaversionen.
-3. Gå til Online Store › Sider › Freelance autolakerer, og sæt Synlighed til **Synlig**.
+1. ~~Publicér temaversionen.~~ Udført 12.12.2026.
+2. ~~Sæt siden til Synlig.~~ Udført 12.12.2026.
+3. Rediger fremover i Theme Editor: Online Store › Temaer › *PDParts2022* › Tilpas › Sider › *page.freelance-autolakerer*.
 4. Send en testforespørgsel, og kontrollér mailen. Den skal indeholde Henvendelse, Hero-version, Kilde og de valgte opgavetyper.
 5. Indsæt custom pixlen (se `docs/maaleplan.md`), og test hændelserne.
 6. Opret annoncer efter `marketing/`. Sæt budget først, når du har besluttet det.
