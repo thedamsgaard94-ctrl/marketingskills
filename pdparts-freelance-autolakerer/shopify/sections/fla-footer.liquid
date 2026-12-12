@@ -1,0 +1,24 @@
+<footer class="fla-foot">
+  <div class="fla-wrap fla-foot__in">
+    <p>{{ section.settings.text | escape }}</p>
+    <nav aria-label="Øvrige sider">
+      {%- for link in section.settings.menu.links -%}<a href="{{ link.url }}">{{ link.title | escape }}</a>{%- endfor -%}
+      {%- if section.settings.menu == blank -%}
+        <a href="/pages/freelance">Alle freelanceprojekter</a>
+        <a href="{{ routes.root_url }}">PDParts webshop</a>
+        {%- if shop.privacy_policy -%}<a href="{{ shop.privacy_policy.url }}">Privatlivspolitik</a>{%- endif -%}
+      {%- endif -%}
+    </nav>
+  </div>
+</footer>
+{% schema %}
+{
+  "name": "Kampagne: footer",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "text", "label": "Tekst", "default": "PDParts · Sennelsgade 21, 8900 Randers C · CVR 44800640" },
+    { "type": "link_list", "id": "menu", "label": "Menu (valgfri)" }
+  ],
+  "presets": [{ "name": "Kampagne: footer" }]
+}
+{% endschema %}

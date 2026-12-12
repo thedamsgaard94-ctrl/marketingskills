@@ -1,0 +1,34 @@
+<!doctype html>
+{%- comment -%}
+  Fokuseret kampagnelayout til /pages/freelance-autolakerer.
+  Ingen webshop-header, menu, kurv eller søgning – kun logo, telefon og kontakt.
+  Bruges kun af templates/page.freelance-autolakerer.json; resten af butikken er uændret.
+{%- endcomment -%}
+<html lang="da" class="no-js">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#07090c">
+    <script>(function(){try{var m=location.search.match(/[?&]v=([abc])(?:&|$)/i),v=m?m[1].toLowerCase():sessionStorage.getItem('fla_v');if(m)sessionStorage.setItem('fla_v',v);if(v)document.documentElement.setAttribute('data-fla-v',v)}catch(e){}document.documentElement.className=document.documentElement.className.replace('no-js','js')})();</script>
+    {%- render 'fla-seo' -%}
+    {%- assign poster = images['pdparts-fla-hero-poster.webp'] -%}
+    {%- if poster -%}
+      <link rel="preload" as="image" fetchpriority="high"
+        imagesrcset="{{ poster | image_url: width: 360 }} 360w, {{ poster | image_url: width: 540 }} 540w, {{ poster | image_url: width: 720 }} 720w, {{ poster | image_url: width: 900 }} 900w, {{ poster | image_url: width: 1080 }} 1080w"
+        imagesizes="(min-width: 1024px) 36vw, (min-width: 640px) 90vw, 100vw">
+    {%- endif -%}
+    <style>
+      {%- assign f_head = settings.type_heading_font -%}{%- assign f_body = settings.type_body_font -%}{%- assign f_body_semi = f_body | font_modify: 'weight', '600' -%}
+      {{ f_head | font_face: font_display: 'swap' }}{{ f_body | font_face: font_display: 'swap' }}{{ f_body_semi | font_face: font_display: 'swap' }}
+      :root{--font-heading:{{ f_head.family }},{{ f_head.fallback_families }};--font-body:{{ f_body.family }},{{ f_body.fallback_families }}}
+    </style>
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ f_head | font_url }}">
+    {{ 'pdparts-fla.css' | asset_url | stylesheet_tag }}
+    <script src="{{ 'pdparts-fla.js' | asset_url }}" defer></script>
+    {{ content_for_header }}
+  </head>
+  <body class="fla fla-body">
+    <a class="fla-skip" href="#fla-main">Spring til indhold</a>
+    <main id="fla-main" tabindex="-1">{{ content_for_layout }}</main>
+  </body>
+</html>

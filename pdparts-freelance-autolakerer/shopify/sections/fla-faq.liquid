@@ -1,0 +1,46 @@
+{%- assign s = section.settings -%}
+<section class="fla-sec fla-sec--k2" id="fla-faq" aria-labelledby="fla-faq-h">
+  <div class="fla-wrap fla-faq__grid">
+    <div class="fla-faq__intro">
+      <p class="fla-ref fla-rv">{{ s.ref | escape }}</p>
+      <h2 class="fla-h2 fla-rv" id="fla-faq-h" style="--d:80ms;margin-top:18px">{{ s.heading | escape }}</h2>
+      {%- if s.text != blank -%}<p class="fla-lead fla-rv" style="--d:160ms;margin-top:20px">{{ s.text | escape }}</p>{%- endif -%}
+    </div>
+    <div class="fla-faq__list">
+      {%- for block in section.blocks -%}
+        <details class="fla-qa" {{ block.shopify_attributes }}>
+          <summary>{{ block.settings.question | escape }} {% render 'fla-icon', icon: 'plus' %}</summary>
+          <div class="fla-qa__a fla-rte">{{ block.settings.answer }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{%- if section.blocks.size > 0 -%}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{%- for block in section.blocks -%}
+{"@type":"Question","name":{{ block.settings.question | strip_html | json }},"acceptedAnswer":{"@type":"Answer","text":{{ block.settings.answer | strip_html | strip | json }}}}{%- unless forloop.last -%},{%- endunless -%}
+{%- endfor -%}]}
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Kampagne: spørgsmål",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "ref", "label": "Overlinje", "default": "07 · Spørgsmål fra værkstedet" },
+    { "type": "text", "id": "heading", "label": "Overskrift", "default": "Det, I typisk spørger om." },
+    { "type": "textarea", "id": "text", "label": "Tekst", "default": "Mangler svaret, så ring. Det er hurtigere end at skrive frem og tilbage." }
+  ],
+  "blocks": [
+    { "type": "qa", "name": "Spørgsmål", "settings": [
+      { "type": "text", "id": "question", "label": "Spørgsmål" },
+      { "type": "richtext", "id": "answer", "label": "Svar" }
+    ] }
+  ],
+  "max_blocks": 14,
+  "presets": [{ "name": "Kampagne: spørgsmål" }]
+}
+{% endschema %}

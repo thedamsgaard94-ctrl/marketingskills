@@ -1,0 +1,606 @@
+/*
+ * Kampagneside: /pages/freelance-autolakerer
+ * Genereret af tools/build-template.py – redigér indholdet i Theme Editor.
+ */
+{
+  "layout": "pdparts-kampagne",
+  "sections": {
+    "header": {
+      "type": "fla-header",
+      "settings": {}
+    },
+    "hero": {
+      "type": "fla-hero",
+      "settings": {
+        "variant": "a",
+        "poster": "shopify://shop_images/pdparts-fla-hero-poster.webp",
+        "video": "shopify://files/videos/pdparts-fla-hero-4x5.mp4"
+      }
+    },
+    "chain": {
+      "type": "fla-chain",
+      "blocks": {
+        "step_01": {
+          "type": "step",
+          "settings": {
+            "title": "Forarbejde",
+            "text": "Afrensning, nedslibning og rens",
+            "state": "ok"
+          }
+        },
+        "step_02": {
+          "type": "step",
+          "settings": {
+            "title": "Spartel og slibning",
+            "text": "Spartling og profilslibning",
+            "state": "ok"
+          }
+        },
+        "step_03": {
+          "type": "step",
+          "settings": {
+            "title": "Grunder og fylder",
+            "text": "Grunding, fylder og mellemslibning",
+            "state": "gap",
+            "flag": "Mangler folk"
+          }
+        },
+        "step_04": {
+          "type": "step",
+          "settings": {
+            "title": "Afdækning",
+            "text": "Maskering af bil og løsdele",
+            "state": "wait"
+          }
+        },
+        "step_05": {
+          "type": "step",
+          "settings": {
+            "title": "Kabine",
+            "text": "Basislak og klarlak",
+            "state": "wait"
+          }
+        },
+        "step_06": {
+          "type": "step",
+          "settings": {
+            "title": "Montering",
+            "text": "Samling og aflevering",
+            "state": "wait"
+          }
+        }
+      },
+      "block_order": [
+        "step_01",
+        "step_02",
+        "step_03",
+        "step_04",
+        "step_05",
+        "step_06"
+      ],
+      "settings": {}
+    },
+    "needs": {
+      "type": "fla-needs",
+      "blocks": {
+        "need_01": {
+          "type": "need",
+          "settings": {
+            "key": "forarbejde",
+            "label": "Forarbejde",
+            "icon": "forarbejde",
+            "text": "Afrensning, nedslibning, affedtning og klargøring, så bilerne er klar, når der er plads i kabinen.",
+            "image": "shopify://shop_images/pdparts-fla-datsun-nedslibning.webp",
+            "caption": "Datsun Z · nedslibning ved tankåbningen"
+          }
+        },
+        "need_02": {
+          "type": "need",
+          "settings": {
+            "key": "spartling",
+            "label": "Spartling og slibning",
+            "icon": "spartel",
+            "text": "Spartling, profilslibning og opretning af reparationsfelter – det arbejde, der bestemmer, hvordan fladen ser ud bagefter.",
+            "image": "shopify://shop_images/pdparts-fla-mustang-efter.webp",
+            "caption": "Ford Mustang · spartel til profilslibning"
+          }
+        },
+        "need_03": {
+          "type": "need",
+          "settings": {
+            "key": "grunding",
+            "label": "Grunding og fylder",
+            "icon": "grunder",
+            "text": "Epoxygrunder, fylder og mellemslibning efter jeres laksystem og procedurer.",
+            "image": "shopify://shop_images/pdparts-fla-jetski-grunder.webp",
+            "caption": "Sea-Doo jetski · nedslibning og grå grunder"
+          }
+        },
+        "need_04": {
+          "type": "need",
+          "settings": {
+            "key": "afdaekning",
+            "label": "Afdækning",
+            "icon": "afdaekning",
+            "text": "Afdækning af karrosseri, false og tilstødende dele samt klargøring af løsdele på stativ.",
+            "image": "shopify://shop_images/pdparts-fla-udl-vw-afdaekket.webp",
+            "caption": "Udlejningsopgave · VW afdækket til bagdør og bagskærm"
+          }
+        },
+        "need_05": {
+          "type": "need",
+          "settings": {
+            "key": "kabine",
+            "label": "Kabinearbejde",
+            "icon": "kabine",
+            "text": "Basislak og klarlak i jeres kabine – også 3-lagsfarver og perlemor.",
+            "image": "shopify://shop_images/pdparts-fla-udl-46v-faerdig.webp",
+            "caption": "Udlejningsopgave · forskærm i 3-lag 46V"
+          }
+        },
+        "need_06": {
+          "type": "need",
+          "settings": {
+            "key": "skadeslakering",
+            "label": "Skadeslakering",
+            "icon": "skadeslak",
+            "text": "Skadesager fra afsluttet pladearbejde til færdig lak, eller overtagelse af en igangværende sag efter gennemgang.",
+            "image": "shopify://shop_images/pdparts-fla-udl-vw-farve.webp",
+            "caption": "Udlejningsopgave · VW bagskærm efter farve og klarlak"
+          }
+        },
+        "need_07": {
+          "type": "need",
+          "settings": {
+            "key": "komplet",
+            "label": "Komplette lakopgaver",
+            "icon": "komplet",
+            "text": "Hele forløbet fra forarbejde til færdig lak – på karrosserier og løsdele.",
+            "image": "shopify://shop_images/pdparts-fla-datsun-groen.webp",
+            "caption": "Datsun Z · mørkegrøn efter lakering"
+          }
+        },
+        "need_08": {
+          "type": "need",
+          "settings": {
+            "key": "ferie",
+            "label": "Ferieafløsning",
+            "icon": "ferie",
+            "text": "Bemanding i ferieperioden, aftalt ud fra de bookede skader og planlagte afleveringer.",
+            "image": "shopify://shop_images/pdparts-fla-udl-stationcar.webp",
+            "caption": "Udlejningsopgave · hvid stationcar i kabinen"
+          }
+        },
+        "need_09": {
+          "type": "need",
+          "settings": {
+            "key": "akut",
+            "label": "Akut personalemangel",
+            "icon": "akut",
+            "text": "Ved sygdom eller pludseligt fravær: ring med startdato og arbejdssted, så afklarer vi hurtigt, om vi kan træde til.",
+            "image": "shopify://shop_images/pdparts-fla-udl-metalramme.webp",
+            "caption": "Udlejningsopgave · lakeret metalramme"
+          }
+        },
+        "need_10": {
+          "type": "need",
+          "settings": {
+            "key": "langvarig",
+            "label": "Længerevarende udlejning",
+            "icon": "langvarig",
+            "text": "Faste ugedage, flere uger eller en løbende aftale, når produktionen har brug for mere kapacitet over tid.",
+            "image": "shopify://shop_images/pdparts-fla-gm-perlemor.webp",
+            "caption": "GM · hvid 3-lags perlemor"
+          }
+        }
+      },
+      "block_order": [
+        "need_01",
+        "need_02",
+        "need_03",
+        "need_04",
+        "need_05",
+        "need_06",
+        "need_07",
+        "need_08",
+        "need_09",
+        "need_10"
+      ],
+      "settings": {}
+    },
+    "signature": {
+      "type": "fla-signature",
+      "settings": {
+        "image": "shopify://shop_images/pdparts-fla-udl-46v-faerdig.webp",
+        "thumb1": "shopify://shop_images/pdparts-fla-udl-46v-klargjort.webp",
+        "thumb2": "shopify://shop_images/pdparts-fla-udl-46v-kofanger.webp"
+      }
+    },
+    "projects": {
+      "type": "fla-projects",
+      "blocks": {
+        "project_01": {
+          "type": "project",
+          "settings": {
+            "key": "udlejning",
+            "title": "Udlejningsopgaver",
+            "sub": "4 opgaver · i kundens lakafdeling",
+            "steps": "Skadeslakering, Afdækning, 3-lag 46V, Løsdele",
+            "note": "Fire opgaver som indlejet autolakerer: grå VW (højre bagdør og bagskærm), hvid stationcar, metalramme samt forskærm og forkofanger i Soul Red Crystal Metallic 46V.",
+            "link": "/pages/freelance-udlejningsopgaver",
+            "cover": "shopify://shop_images/pdparts-fla-udl-46v-kofanger.webp",
+            "video": "shopify://files/videos/pdparts-udlejning-46v-16x9.mp4",
+            "image1": "shopify://shop_images/pdparts-fla-udl-vw-afdaekket.webp",
+            "image2": "shopify://shop_images/pdparts-fla-udl-vw-farve.webp",
+            "image3": "shopify://shop_images/pdparts-fla-udl-stationcar.webp",
+            "image4": "shopify://shop_images/pdparts-fla-udl-metalramme.webp",
+            "image5": "shopify://shop_images/pdparts-fla-udl-46v-klargjort.webp",
+            "image6": "shopify://shop_images/pdparts-fla-udl-46v-faerdig.webp"
+          }
+        },
+        "project_02": {
+          "type": "project",
+          "settings": {
+            "key": "porsche-911",
+            "title": "Porsche 911",
+            "sub": "Turbo-bagskærme · gul højglans",
+            "steps": "Svejsning, Fuldspartling, Grunder, Lakering ind- og udvendigt",
+            "note": "Påsvejsede brede Turbo-bagskærme, fuldspartling af karrosseriet og lakering indvendigt og udvendigt i gul højglans.",
+            "link": "/pages/freelance-gul-hoejglanslakering",
+            "cover": "shopify://shop_images/af4e0033a116_pdparts-porsche-911-cover.jpg",
+            "video": "shopify://files/videos/pdparts-freelance-porsche-911.mp4",
+            "image1": "shopify://shop_images/pdparts-freelance-911-01.webp",
+            "image2": "shopify://shop_images/pdparts-freelance-911-05.webp",
+            "image3": "shopify://shop_images/pdparts-freelance-911-07.webp",
+            "image4": "shopify://shop_images/pdparts-freelance-911-10.webp",
+            "image5": "shopify://shop_images/pdparts-freelance-911-13.webp",
+            "image6": "shopify://shop_images/pdparts-freelance-911-14.webp"
+          }
+        },
+        "project_03": {
+          "type": "project",
+          "settings": {
+            "key": "ford-mustang",
+            "title": "Ford Mustang",
+            "sub": "Afrensning · rød højglans",
+            "steps": "Afrensning til bart stål, Epoxygrunder, Spartel, Lakering",
+            "note": "Den gamle lakopbygning blev fjernet på hele karrosseriet. Derefter epoxygrunder, spartel og profilslibning, fornyet epoxygrunder, rød baselak og klarlak.",
+            "link": "/pages/freelance-ford-mustang",
+            "cover": "shopify://shop_images/e8a03a3219b7_1000014269.webp",
+            "video": "shopify://files/videos/pdparts-freelance-ford-mustang.mp4",
+            "image1": "shopify://shop_images/pdparts-fla-afrensning.webp",
+            "image2": "shopify://shop_images/pdparts-fla-mustang-foer.webp",
+            "image3": "shopify://shop_images/pdparts-fla-mustang-efter.webp",
+            "image4": "shopify://shop_images/pdparts-fla-mustang-roed.webp"
+          }
+        },
+        "project_04": {
+          "type": "project",
+          "settings": {
+            "key": "datsun-z",
+            "title": "Datsun Z",
+            "sub": "To biler · mørkegrøn",
+            "steps": "Nedslibning, Epoxygrunder, Spartel, Fylder, Lakering",
+            "note": "Begge biler blev slebet ned og epoxygrundet før og efter spartling, derefter fylder, baselak og klarlak. Filmen viser forarbejdet.",
+            "link": "/pages/freelance-datsun-z",
+            "cover": "shopify://shop_images/8ff3b90f7538_pdparts-datsun-z-cover.jpg",
+            "video": "shopify://files/videos/pdparts-freelance-datsun-z.mp4",
+            "image1": "shopify://shop_images/pdparts-fla-datsun-nedslibning.webp",
+            "image2": "shopify://shop_images/pdparts-fla-datsun-groen.webp"
+          }
+        },
+        "project_05": {
+          "type": "project",
+          "settings": {
+            "key": "toyota-mr2",
+            "title": "Toyota MR2",
+            "sub": "Tofarvet · rød og sort",
+            "steps": "Afdækning, Spartel, Fylder, Tofarvet lakering",
+            "note": "Karrosseri og løsdele klargjort til tofarvet lakering: spartling, fylder, rød og sort baselak samt klarlak.",
+            "link": "/pages/freelance-toyota-mr2",
+            "cover": "shopify://shop_images/2b50470bbb31_pdparts-toyota-mr2-cover.jpg",
+            "video": "shopify://files/videos/pdparts-freelance-toyota-mr2.mp4",
+            "image1": "shopify://shop_images/pdparts-freelance-mr2-01.webp",
+            "image2": "shopify://shop_images/pdparts-freelance-mr2-03.webp",
+            "image3": "shopify://shop_images/pdparts-freelance-mr2-05.webp",
+            "image4": "shopify://shop_images/pdparts-freelance-mr2-07.webp",
+            "image5": "shopify://shop_images/pdparts-freelance-mr2-09.webp"
+          }
+        },
+        "project_06": {
+          "type": "project",
+          "settings": {
+            "key": "gm-perlemor",
+            "title": "GM",
+            "sub": "Hvid 3-lags perlemor",
+            "steps": "Rustreparation, Epoxygrunder, Spartel, 3-lag perlemor",
+            "note": "Rustskader udbedret og epoxygrundet. Efter spartel og fylder: grundfarve, effektlag og klarlak i hvid perlemor.",
+            "link": "/pages/freelance-store-hvide-lakflader",
+            "cover": "shopify://shop_images/pdparts-fla-gm-perlemor.webp",
+            "video": "shopify://files/videos/pdparts-freelance-gm-hvid-perlemor.mp4"
+          }
+        },
+        "project_07": {
+          "type": "project",
+          "settings": {
+            "key": "bmw",
+            "title": "BMW",
+            "sub": "Rød højglans",
+            "steps": "Slibning, Spartel, Baselak, Klarlak",
+            "note": "Slibning af den eksisterende lak, spartling og lakering med rød baselak og klarlak. Fotograferet inden slutmontering.",
+            "link": "/pages/freelance-bmw-roed-hoejglans",
+            "cover": "shopify://shop_images/36e56450388f_1000017415.webp",
+            "image1": "shopify://shop_images/pdparts-fla-bmw-side.webp"
+          }
+        },
+        "project_08": {
+          "type": "project",
+          "settings": {
+            "key": "veteranbil",
+            "title": "Klassisk veteranbil",
+            "sub": "Sort uni",
+            "steps": "Spartel, Fylder, Sort unilak",
+            "note": "Karrosseriet var grundet i sort ved modtagelsen. Opgaven omfattede spartling, slibning, fylder og lakering i sort uni.",
+            "link": "/pages/freelance-veteranbil",
+            "cover": "shopify://shop_images/e5ee9e8d3d4e_1000005302.webp",
+            "video": "shopify://files/videos/pdparts-freelance-veteranbil.mp4",
+            "image1": "shopify://shop_images/pdparts-fla-veteran-grundet.webp",
+            "image2": "shopify://shop_images/pdparts-fla-veteran-sort.webp"
+          }
+        },
+        "project_09": {
+          "type": "project",
+          "settings": {
+            "key": "jetski",
+            "title": "Sea-Doo jetski",
+            "sub": "Nedslibning · grå grunder",
+            "steps": "Nedslibning, Grunder",
+            "note": "Billeder og film viser nedslibning og grå grunder – ikke den færdige lakering.",
+            "link": "/pages/freelance-jetski",
+            "cover": "shopify://shop_images/pdparts-fla-jetski-grunder.webp",
+            "video": "shopify://files/videos/pdparts-jetski-grunder.mp4"
+          }
+        }
+      },
+      "block_order": [
+        "project_01",
+        "project_02",
+        "project_03",
+        "project_04",
+        "project_05",
+        "project_06",
+        "project_07",
+        "project_08",
+        "project_09"
+      ],
+      "settings": {
+        "all_link": "/pages/freelance"
+      }
+    },
+    "sequence": {
+      "type": "fla-sequence",
+      "blocks": {
+        "stage_01": {
+          "type": "stage",
+          "settings": {
+            "image": "shopify://shop_images/pdparts-freelance-911-01.webp",
+            "phase": "Udgangspunkt",
+            "title": "Adskilt karrosseri på drejestativ",
+            "text": "Karrosseriet monteres på drejestativ, så alle flader – også bund og vanger – kan bearbejdes.",
+            "stamp": "911 · drejestativ"
+          }
+        },
+        "stage_02": {
+          "type": "stage",
+          "settings": {
+            "image": "shopify://shop_images/pdparts-freelance-911-05.webp",
+            "phase": "Karrosseri",
+            "title": "Påsvejset Turbo-bagskærm",
+            "text": "De brede Turbo-bagskærme tilpasses og svejses på, før forarbejdet går i gang.",
+            "stamp": "911 · Turbo-bagskærm"
+          }
+        },
+        "stage_03": {
+          "type": "stage",
+          "settings": {
+            "image": "shopify://shop_images/pdparts-freelance-911-06.webp",
+            "phase": "Forarbejde",
+            "title": "Spartel og profilslibning",
+            "text": "Overgangen fra døråbning til bagskærm spartles og slibes til en ren linje. Slibemarkeringerne viser, hvor der skal arbejdes videre.",
+            "stamp": "911 · slibning"
+          }
+        },
+        "stage_04": {
+          "type": "stage",
+          "settings": {
+            "image": "shopify://shop_images/pdparts-freelance-911-07.webp",
+            "phase": "Underlag",
+            "title": "Grundet karrosseri i kabinen",
+            "text": "Hele karrosseriet grundet og sat i sprøjtekabinen.",
+            "stamp": "911 · grunder"
+          }
+        },
+        "stage_05": {
+          "type": "stage",
+          "settings": {
+            "image": "shopify://shop_images/pdparts-freelance-911-10.webp",
+            "phase": "Kabine · indvendig",
+            "title": "Bund og midtertunnel lakeret",
+            "text": "Den indvendige lakering først: bund, tunnel og false i gul.",
+            "stamp": "911 · indvendig lak"
+          }
+        },
+        "stage_06": {
+          "type": "stage",
+          "settings": {
+            "image": "shopify://shop_images/pdparts-freelance-911-12.webp",
+            "phase": "Afdækning",
+            "title": "Kabinen afdækket",
+            "text": "Det færdige interiør dækkes af, før den udvendige lakering.",
+            "stamp": "911 · afdækning"
+          }
+        },
+        "stage_07": {
+          "type": "stage",
+          "settings": {
+            "image": "shopify://shop_images/pdparts-freelance-911-14.webp",
+            "phase": "Kabine · udvendig",
+            "title": "Gul højglans på Turbo-bagskærmen",
+            "text": "Profilen på bagskærmen efter lakering – i kabinens lys.",
+            "stamp": "911 · færdig flade"
+          }
+        }
+      },
+      "block_order": [
+        "stage_01",
+        "stage_02",
+        "stage_03",
+        "stage_04",
+        "stage_05",
+        "stage_06",
+        "stage_07"
+      ],
+      "settings": {
+        "link": "/pages/freelance-gul-hoejglanslakering"
+      }
+    },
+    "compare": {
+      "type": "fla-compare",
+      "settings": {
+        "before": "shopify://shop_images/pdparts-fla-mustang-foer.webp",
+        "after": "shopify://shop_images/pdparts-fla-mustang-efter.webp",
+        "pair1": "shopify://shop_images/pdparts-fla-udl-vw-afdaekket.webp",
+        "pair2": "shopify://shop_images/pdparts-fla-udl-vw-farve.webp"
+      }
+    },
+    "faq": {
+      "type": "fla-faq",
+      "blocks": {
+        "qa_01": {
+          "type": "qa",
+          "settings": {
+            "question": "Kan I indgå i vores daglige produktion?",
+            "answer": "<p>Ja. Arbejdet foregår i jeres lakafdeling efter den plan, værkføreren lægger. Inden opstart aftaler vi, hvilke biler og arbejdstrin der skal prioriteres.</p>"
+          }
+        },
+        "qa_02": {
+          "type": "qa",
+          "settings": {
+            "question": "Kan I overtage en igangværende skadesag?",
+            "answer": "<p>Ja, efter en gennemgang af underlaget, det udførte arbejde og den resterende lakopbygning sammen med jer.</p>"
+          }
+        },
+        "qa_03": {
+          "type": "qa",
+          "settings": {
+            "question": "Kan I arbejde med vores eksisterende laksystem?",
+            "answer": "<p>Vi arbejder med jeres materialer og jeres laksystem og følger værkstedets procedurer. Skriv laksystemet i forespørgslen, så det er afklaret inden opstart.</p>"
+          }
+        },
+        "qa_04": {
+          "type": "qa",
+          "settings": {
+            "question": "Kan vi kun leje en autolakerer til forarbejde?",
+            "answer": "<p>Ja. Vi kan fx overtage biler efter pladearbejde og stå for slibning, spartling, grunding og fylder frem til lakering.</p>"
+          }
+        },
+        "qa_05": {
+          "type": "qa",
+          "settings": {
+            "question": "Kan I også stå i kabinen?",
+            "answer": "<p>Ja. Lakering i kabinen – basislak og klarlak – er en del af opgaverne, også 3-lagsfarver som Soul Red Crystal Metallic 46V og hvid perlemor. Se eksemplerne under projekter.</p>"
+          }
+        },
+        "qa_06": {
+          "type": "qa",
+          "settings": {
+            "question": "Kan vi leje en autolakerer i en hel uge eller længere?",
+            "answer": "<p>Ja, perioden aftales efter behov: enkelte dage, en eller flere uger eller en løbende aftale. Om en bestemt periode kan lade sig gøre, afklarer vi, når vi kender startdato og arbejdssted.</p>"
+          }
+        },
+        "qa_07": {
+          "type": "qa",
+          "settings": {
+            "question": "Hvordan aftales pris og arbejdssted?",
+            "answer": "<p>Arbejdet foregår som udgangspunkt i jeres lakafdeling. Prisen afhænger af arbejdssted, periode og opgavens omfang og aftales med jer inden opstart.</p>"
+          }
+        },
+        "qa_08": {
+          "type": "qa",
+          "settings": {
+            "question": "Hvad er den hurtigste måde at få kontakt på?",
+            "answer": "<p>Ring på +45 52 90 73 67. Hvis vi ikke når telefonen, så send forespørgslen her på siden med startdato og arbejdssted – så ringer vi tilbage.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "qa_01",
+        "qa_02",
+        "qa_03",
+        "qa_04",
+        "qa_05",
+        "qa_06",
+        "qa_07",
+        "qa_08"
+      ],
+      "settings": {}
+    },
+    "contact": {
+      "type": "fla-contact",
+      "blocks": {
+        "step_01": {
+          "type": "step",
+          "settings": {
+            "title": "Ring eller skriv",
+            "text": "Startdato, arbejdssted og hvad der skal laves."
+          }
+        },
+        "step_02": {
+          "type": "step",
+          "settings": {
+            "title": "Vi afklarer opgaven",
+            "text": "Arbejdstrin, laksystem, tidsplan og om perioden kan lade sig gøre."
+          }
+        },
+        "step_03": {
+          "type": "step",
+          "settings": {
+            "title": "Aftal vilkår",
+            "text": "Arbejdstid, pris og ansvar for de enkelte opgaver – inden opstart."
+          }
+        },
+        "step_04": {
+          "type": "step",
+          "settings": {
+            "title": "Opstart hos jer",
+            "text": "Første sager gennemgås med værkføreren, derefter følges jeres plan."
+          }
+        }
+      },
+      "block_order": [
+        "step_01",
+        "step_02",
+        "step_03",
+        "step_04"
+      ],
+      "settings": {}
+    },
+    "footer": {
+      "type": "fla-footer",
+      "settings": {}
+    }
+  },
+  "order": [
+    "header",
+    "hero",
+    "chain",
+    "needs",
+    "signature",
+    "projects",
+    "sequence",
+    "compare",
+    "faq",
+    "contact",
+    "footer"
+  ]
+}

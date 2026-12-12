@@ -1,0 +1,150 @@
+{%- comment -%}
+  Hero med tre tekstvarianter til A/B-test. Den valgte variant gengives på serveren.
+  Med ?v=a, ?v=b eller ?v=c i URL'en skiftes varianten i browseren, før siden tegnes
+  (bruges til annoncelinks). Varianten gemmes i sessionen og sendes med formularen.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign v = s.variant | default: 'a'
+  assign phone = s.phone | strip
+  assign tel = phone | remove: ' ' | remove: '-'
+  assign video_url = ''
+  if s.video != blank
+    capture video_url
+      render 'fla-video-src', video: s.video, max: 720
+    endcapture
+    assign video_url = video_url | strip
+  endif
+  assign cue_lines = s.cues | newline_to_br | split: '<br />'
+-%}
+{%- capture copy_a -%}
+  <p class="fla-ref fla-hero__ref">{{ s.ref_a | escape }}</p>
+  <h1 class="fla-display fla-hero__h1" id="fla-h1"><span class="fla-l">{{ s.h1_a | escape }}</span> <em class="fla-l">{{ s.h1_a_em | escape }}</em></h1>
+  <p class="fla-lead fla-hero__sub">{{ s.sub_a | escape }}</p>
+{%- endcapture -%}
+{%- capture copy_b -%}
+  <p class="fla-ref fla-hero__ref">{{ s.ref_b | escape }}</p>
+  <h1 class="fla-display fla-hero__h1" id="fla-h1"><span class="fla-l">{{ s.h1_b | escape }}</span> <em class="fla-l">{{ s.h1_b_em | escape }}</em></h1>
+  <p class="fla-lead fla-hero__sub">{{ s.sub_b | escape }}</p>
+{%- endcapture -%}
+{%- capture copy_c -%}
+  <p class="fla-ref fla-hero__ref">{{ s.ref_c | escape }}</p>
+  <h1 class="fla-display fla-hero__h1" id="fla-h1"><span class="fla-l">{{ s.h1_c | escape }}</span> <em class="fla-l">{{ s.h1_c_em | escape }}</em></h1>
+  <p class="fla-lead fla-hero__sub">{{ s.sub_c | escape }}</p>
+{%- endcapture -%}
+<section class="fla-hero" data-variant="{{ v }}" aria-labelledby="fla-h1">
+  <div class="fla-wrap fla-hero__grid">
+    <div class="fla-hero__media">
+      <div class="fla-frame" data-fla-hero-frame data-cues='[
+        {%- for line in cue_lines -%}
+          {%- assign parts = line | strip | split: '|' -%}
+          {%- if parts.size == 2 -%}{"t":{{ parts[0] | strip | times: 1.0 }},"label":{{ parts[1] | strip | json | escape }}}{%- unless forloop.last -%},{%- endunless -%}{%- endif -%}
+        {%- endfor -%}]'>
+        {%- if s.poster != blank -%}
+          {{ s.poster | image_url: width: 1080 | image_tag:
+            loading: 'eager', fetchpriority: 'high',
+            widths: '360, 540, 720, 900, 1080',
+            sizes: '(min-width: 1024px) 36vw, (min-width: 640px) 90vw, 100vw',
+            alt: s.poster.alt }}
+        {%- endif -%}
+        {%- if video_url != blank -%}
+          <video muted loop playsinline preload="none" disablepictureinpicture aria-hidden="true" tabindex="-1" data-src="{{ video_url }}"></video>
+        {%- endif -%}
+        {%- assign first = cue_lines | first | split: '|' -%}
+        <div class="fla-cap" aria-hidden="true">
+          <span class="fla-cap__t">{{ first[1] | strip | escape }}</span>
+          <span class="fla-cap__n">01 / {{ cue_lines.size | prepend: '0' | slice: -2, 2 }}</span>
+        </div>
+        <div class="fla-prog" aria-hidden="true"><i></i></div>
+      </div>
+      {%- if video_url != blank -%}
+        <button class="fla-hero__toggle" type="button" data-fla-hero-toggle aria-pressed="false" aria-label="Afspil eller sæt filmen på pause">
+          <span class="is-play">{%- render 'fla-icon', icon: 'play' -%}</span>
+          <span class="is-pause"><i class="fla-pause"></i></span>
+        </button>
+      {%- endif -%}
+      <div class="fla-ticks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </div>
+
+    <div class="fla-hero__copy">
+      <div id="fla-hero-copy" data-v="{{ v }}">
+        {%- case v -%}
+          {%- when 'b' -%}{{ copy_b }}
+          {%- when 'c' -%}{{ copy_c }}
+          {%- else -%}{{ copy_a }}
+        {%- endcase -%}
+      </div>
+      <template id="fla-v-a">{{ copy_a }}</template>
+      <template id="fla-v-b">{{ copy_b }}</template>
+      <template id="fla-v-c">{{ copy_c }}</template>
+      <script>(function(){var v=document.documentElement.getAttribute('data-fla-v'),c=document.getElementById('fla-hero-copy');if(!v||!c||c.getAttribute('data-v')===v)return;var t=document.getElementById('fla-v-'+v);if(!t)return;c.innerHTML='';c.appendChild(t.content.cloneNode(true));c.setAttribute('data-v',v);c.closest('.fla-hero').setAttribute('data-variant',v)})();</script>
+
+      <div class="fla-hero__ctas">
+        <a class="fla-btn" href="#fla-kontakt" data-fla-cta="hero_forespoerg">{{ s.cta1 | escape }} {% render 'fla-icon', icon: 'arrow' %}</a>
+        {%- if phone != blank -%}
+          <a class="fla-btn fla-btn--ghost" href="tel:{{ tel }}" data-loc="hero">{% render 'fla-icon', icon: 'phone' %} {{ s.cta2 | escape }}</a>
+        {%- endif -%}
+      </div>
+      {%- if s.proj_label != blank -%}
+        <a class="fla-link fla-hero__proj" href="#fla-projekter" data-fla-cta="hero_projekter">{{ s.proj_label | escape }} {% render 'fla-icon', icon: 'arrow-down' %}</a>
+      {%- endif -%}
+
+      <ul class="fla-facts">
+        {%- for i in (1..3) -%}
+          {%- assign fl = 'fact' | append: i | append: '_label' -%}
+          {%- assign ft = 'fact' | append: i | append: '_text' -%}
+          {%- if s[fl] != blank -%}<li><b>{{ s[fl] | escape }}</b>{{ s[ft] | escape }}</li>{%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Kampagne: hero",
+  "tag": "div",
+  "settings": [
+    { "type": "header", "content": "A/B-test" },
+    { "type": "select", "id": "variant", "label": "Aktiv hero-variant", "default": "a",
+      "options": [
+        { "value": "a", "label": "A – akut personalemangel" },
+        { "value": "b", "label": "B – dokumenteret håndværk" },
+        { "value": "c", "label": "C – produktion og leveringstider" }
+      ],
+      "info": "Annoncer kan vise en bestemt variant med ?v=a, ?v=b eller ?v=c i linket. Varianten sendes med i forespørgslen." },
+    { "type": "header", "content": "Variant A" },
+    { "type": "text", "id": "ref_a", "label": "Overlinje", "default": "Udlejning af autolakerer · til lakerier og skadecentre" },
+    { "type": "text", "id": "h1_a", "label": "Overskrift", "default": "Mangler I en" },
+    { "type": "text", "id": "h1_a_em", "label": "Overskrift, fremhævet", "default": "autolakerer?" },
+    { "type": "textarea", "id": "sub_a", "label": "Tekst", "default": "Lej en autolakerer, der arbejder i jeres egen lakafdeling – med jeres kabine, jeres materialer og jeres laksystem. Til forarbejdet, til kabinen eller til hele opgaven." },
+    { "type": "header", "content": "Variant B" },
+    { "type": "text", "id": "ref_b", "label": "Overlinje", "default": "Freelance autolakerer · dokumenterede opgaver" },
+    { "type": "text", "id": "h1_b", "label": "Overskrift", "default": "Dokumenteret håndværk." },
+    { "type": "text", "id": "h1_b_em", "label": "Overskrift, fremhævet", "default": "I jeres kabine." },
+    { "type": "textarea", "id": "sub_b", "label": "Tekst", "default": "Fra nedslibning og spartel til grunder, afdækning og klarlak – også 3-lagsfarver. Se opgaverne, og lej en autolakerer til jeres lakafdeling." },
+    { "type": "header", "content": "Variant C" },
+    { "type": "text", "id": "ref_c", "label": "Overlinje", "default": "Ekstra kapacitet i lakafdelingen" },
+    { "type": "text", "id": "h1_c", "label": "Overskrift", "default": "Hold kabineplanen" },
+    { "type": "text", "id": "h1_c_em", "label": "Overskrift, fremhævet", "default": "kørende." },
+    { "type": "textarea", "id": "sub_c", "label": "Tekst", "default": "Når forarbejdet hober sig op, eller en lakerer er væk, kan I leje kapacitet til netop det led, der mangler folk – i dage, uger eller længere perioder." },
+    { "type": "header", "content": "Knapper" },
+    { "type": "text", "id": "cta1", "label": "Primær knap", "default": "Forespørg på en periode" },
+    { "type": "text", "id": "cta2", "label": "Sekundær knap", "default": "Ring direkte" },
+    { "type": "text", "id": "phone", "label": "Telefonnummer", "default": "+45 52 90 73 67" },
+    { "type": "text", "id": "proj_label", "label": "Link til projekter", "default": "Se dokumenterede opgaver" },
+    { "type": "header", "content": "Fakta" },
+    { "type": "text", "id": "fact1_label", "label": "Fakta 1, label", "default": "Hos jer" },
+    { "type": "text", "id": "fact1_text", "label": "Fakta 1, tekst", "default": "Jeres kabine, materialer og laksystem." },
+    { "type": "text", "id": "fact2_label", "label": "Fakta 2, label", "default": "Fra forarbejde til klarlak" },
+    { "type": "text", "id": "fact2_text", "label": "Fakta 2, tekst", "default": "Eller kun det arbejdstrin, I mangler folk til." },
+    { "type": "text", "id": "fact3_label", "label": "Fakta 3, label", "default": "Kort eller lang periode" },
+    { "type": "text", "id": "fact3_text", "label": "Fakta 3, tekst", "default": "Dage, uger eller længere aftaler." },
+    { "type": "header", "content": "Film" },
+    { "type": "image_picker", "id": "poster", "label": "Plakatbillede (4:5)", "info": "Vises straks og bruges, når filmen ikke afspilles." },
+    { "type": "video", "id": "video", "label": "Baggrundsfilm (4:5, uden lyd)" },
+    { "type": "textarea", "id": "cues", "label": "Billedtekster i filmen", "info": "Én linje pr. klip: sekund|tekst", "default": "0|Ford Mustang · rød højglans\n1.9|Toyota MR2 · afdækning\n3.8|Porsche 911 · gul højglans\n5.7|Ford Mustang · karrosseri\n7.6|Datsun Z · mørkegrøn\n9.5|Forskærm · 3-lag 46V\n11.4|GM · hvid perlemor" }
+  ],
+  "presets": [{ "name": "Kampagne: hero" }]
+}
+{% endschema %}

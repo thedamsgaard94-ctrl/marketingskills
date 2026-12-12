@@ -1,0 +1,39 @@
+{%- comment -%}
+  SEO til kampagnesiden. Titel og beskrivelse redigeres i Shopify admin under
+  Sider › Freelance autolakerer › Søgemaskinefortegnelse; nedenstående er reserve.
+{%- endcomment -%}
+{%- liquid
+  assign t = page_title
+  if t == blank or t == page.title
+    assign t = 'Lej en autolakerer til jeres lakafdeling | PDParts'
+  endif
+  assign desc = page_description | default: 'Udlejning af autolakerer til lakerier, skadecentre og karrosseriværksteder. Arbejder i jeres kabine med jeres laksystem – fra forarbejde til klarlak. Ring +45 52 90 73 67.'
+  assign desc = desc | strip_html | strip_newlines | strip | truncate: 160
+  assign og = images['pdparts-fla-og.jpg']
+  if og == blank
+    assign og = images['pdparts-fla-hero-poster.webp']
+  endif
+-%}
+<title>{{ t | escape }}</title>
+<meta name="description" content="{{ desc | escape }}">
+<link rel="canonical" href="{{ canonical_url }}">
+{%- if page.handle != 'freelance-autolakerer' -%}<meta name="robots" content="noindex, follow">{%- endif -%}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PDParts">
+<meta property="og:locale" content="da_DK">
+<meta property="og:title" content="{{ t | escape }}">
+<meta property="og:description" content="{{ desc | escape }}">
+<meta property="og:url" content="{{ canonical_url }}">
+{%- if og -%}
+<meta property="og:image" content="https:{{ og | image_url: width: 1200 }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="{{ 1200 | divided_by: og.aspect_ratio | round }}">
+<meta property="og:image:alt" content="{{ og.alt | escape }}">
+{%- endif -%}
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Service","@id":{{ canonical_url | append: '#service' | json }},"name":"Udlejning af autolakerer","alternateName":["Freelance autolakerer","Indlejet autolakerer","Autolakerer vikar"],"serviceType":"Udlejning af autolakerer til lakafdelinger","description":{{ desc | json }},"url":{{ canonical_url | json }},"inLanguage":"da-DK","audience":{"@type":"BusinessAudience","audienceType":"Autolakerier, skadecentre, karrosseriværksteder og bilforhandlere med lakafdeling"},"provider":{"@type":"AutoBodyShop","name":"PDParts","url":{{ shop.url | json }},"telephone":"+4552907367","address":{"@type":"PostalAddress","streetAddress":"Sennelsgade 21","postalCode":"8900","addressLocality":"Randers C","addressCountry":"DK"},"identifier":{"@type":"PropertyValue","propertyID":"CVR","value":"44800640"}}},
+ {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Forside","item":{{ shop.url | json }}},{"@type":"ListItem","position":2,"name":"Freelance autolakering","item":{{ shop.url | append: '/pages/freelance' | json }}},{"@type":"ListItem","position":3,"name":{{ page.title | default: 'Freelance autolakerer' | json }},"item":{{ canonical_url | json }}}]}
+]}
+</script>

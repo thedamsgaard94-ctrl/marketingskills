@@ -1,0 +1,70 @@
+{%- comment -%}
+  Før/efter-slider bruges kun til billedpar, der er optaget fra samme vinkel og kun er
+  justeret med beskæring og skalering. Ikke-sammenlignelige par vises side om side.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="fla-sec fla-sec--k1" id="fla-sammenlign" aria-labelledby="fla-cmp-h">
+  <div class="fla-wrap">
+    <div class="fla-sec__head">
+      <p class="fla-ref fla-rv">{{ s.ref | escape }}</p>
+      <h2 class="fla-h2 fla-rv" id="fla-cmp-h" style="--d:80ms">{{ s.heading | escape }}</h2>
+      <p class="fla-lead fla-rv" style="--d:160ms">{{ s.lead | escape }}</p>
+    </div>
+    <div class="fla-cmp__grid">
+      <div class="fla-cmp__main fla-rv">
+        {%- if s.before != blank and s.after != blank -%}
+          <div class="fla-ba" data-fla-ba="{{ s.ba_key | escape }}" style="--ar:{{ s.before.aspect_ratio }}">
+            {{ s.before | image_url: width: 1300 | image_tag: loading: 'lazy', widths: '600, 900, 1300', sizes: '(min-width: 1024px) 56vw, 100vw', alt: s.before.alt }}
+            <div class="fla-ba__after">{{ s.after | image_url: width: 1300 | image_tag: loading: 'lazy', widths: '600, 900, 1300', sizes: '(min-width: 1024px) 56vw, 100vw', alt: s.after.alt }}</div>
+            <span class="fla-ba__lab fla-ba__lab--l">{{ s.before_label | escape }}</span>
+            <span class="fla-ba__lab fla-ba__lab--r">{{ s.after_label | escape }}</span>
+            <input type="range" min="0" max="100" value="50" aria-label="{{ s.range_label | escape }}">
+            <span class="fla-ba__handle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6 3 12l6 6M15 6l6 6-6 6"/></svg></span>
+          </div>
+          <p class="fla-cmp__cap">{{ s.ba_caption | escape }}</p>
+        {%- endif -%}
+      </div>
+      <div class="fla-cmp__side fla-rv" style="--d:120ms">
+        <h3 class="fla-h3" style="margin-bottom:16px">{{ s.pair_heading | escape }}</h3>
+        <div class="fla-pair">
+          {%- for i in (1..2) -%}
+            {%- assign ik = 'pair' | append: i -%}{%- assign ck = 'pair' | append: i | append: '_cap' -%}
+            {%- if s[ik] != blank -%}
+              <figure>
+                {{ s[ik] | image_url: width: 700 | image_tag: loading: 'lazy', widths: '350, 520, 700', sizes: '(min-width: 1024px) 16vw, 50vw', alt: s[ik].alt }}
+                <figcaption>{{ s[ck] | escape }}</figcaption>
+              </figure>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+        <p class="fla-cmp__cap">{{ s.pair_caption | escape }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Kampagne: før og efter",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "ref", "label": "Overlinje", "default": "06 · Forarbejdet, der ikke ses bagefter" },
+    { "type": "text", "id": "heading", "label": "Overskrift", "default": "Underlaget bestemmer resultatet." },
+    { "type": "textarea", "id": "lead", "label": "Tekst", "default": "Træk i skyderen. Samme bagskærm, samme vinkel – før og efter spartel. Billederne er kun beskåret og skaleret, så de flugter." },
+    { "type": "image_picker", "id": "before", "label": "Før-billede" },
+    { "type": "image_picker", "id": "after", "label": "Efter-billede" },
+    { "type": "text", "id": "ba_key", "label": "Nøgle til måling", "default": "mustang_bagskaerm" },
+    { "type": "text", "id": "before_label", "label": "Label før", "default": "Epoxygrunder + pletspartel" },
+    { "type": "text", "id": "after_label", "label": "Label efter", "default": "Spartel til profilslibning" },
+    { "type": "text", "id": "range_label", "label": "Skyder, skærmlæsertekst", "default": "Sammenlign bagskærmen før og efter spartling" },
+    { "type": "textarea", "id": "ba_caption", "label": "Billedtekst", "default": "Ford Mustang, bagskærm. Til venstre: epoxygrundet med pletspartel. Til højre: påført spartel, klar til profilslibning." },
+    { "type": "text", "id": "pair_heading", "label": "Overskrift, billedpar", "default": "Grå VW · udlejningsopgave" },
+    { "type": "image_picker", "id": "pair1", "label": "Billede 1" },
+    { "type": "text", "id": "pair1_cap", "label": "Billedtekst 1", "default": "Afdækket til lakering" },
+    { "type": "image_picker", "id": "pair2", "label": "Billede 2" },
+    { "type": "text", "id": "pair2_cap", "label": "Billedtekst 2", "default": "Efter farve og klarlak" },
+    { "type": "textarea", "id": "pair_caption", "label": "Tekst under billedpar", "default": "Højre bagdør og bagskærm. Billederne er taget fra forskellige vinkler og vises derfor side om side – ikke som skyder." }
+  ],
+  "presets": [{ "name": "Kampagne: før og efter" }]
+}
+{% endschema %}

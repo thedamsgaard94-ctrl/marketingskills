@@ -1,0 +1,116 @@
+{%- assign s = section.settings -%}
+<section class="fla-sec fla-sec--k1" id="fla-projekter" aria-labelledby="fla-proj-h">
+  <div class="fla-wrap">
+    <div class="fla-sec__head">
+      <p class="fla-ref fla-rv">{{ s.ref | escape }}</p>
+      <h2 class="fla-h2 fla-rv" id="fla-proj-h" style="--d:80ms">{{ s.heading | escape }}</h2>
+      <p class="fla-lead fla-rv" style="--d:160ms">{{ s.lead | escape }}</p>
+    </div>
+    <div class="fla-proj__bar">
+      <p class="fla-mono" style="margin:0;color:var(--w-3)">{{ section.blocks.size | prepend: '0' | slice: -2, 2 }} {{ s.count_label | escape }}</p>
+      <div class="fla-proj__nav">
+        <button type="button" class="fla-iconbtn" data-fla-rail-prev aria-label="Forrige projekter">{% render 'fla-icon', icon: 'prev' %}</button>
+        <button type="button" class="fla-iconbtn" data-fla-rail-next aria-label="Næste projekter">{% render 'fla-icon', icon: 'next' %}</button>
+      </div>
+    </div>
+  </div>
+  <ul class="fla-rail" data-fla-rail aria-label="{{ s.heading | escape }}">
+    {%- for block in section.blocks -%}
+      {%- assign b = block.settings -%}
+      {%- assign key = b.key | handleize -%}
+      {%- assign nimg = 0 -%}
+      {%- for i in (1..6) -%}{%- assign ik = 'image' | append: i -%}{%- if b[ik] != blank -%}{%- assign nimg = nimg | plus: 1 -%}{%- endif -%}{%- endfor -%}
+      <li data-fla-project="{{ key }}" data-title="{{ b.title | escape }}" data-sub="{{ b.sub | escape }}" data-note="{{ b.note | escape }}" data-href="{{ b.link }}" {{ block.shopify_attributes }}>
+        <a class="fla-card" href="{{ b.link | default: '#fla-projekter' }}" data-fla-open>
+          <div class="fla-card__img">
+            {%- if b.cover != blank -%}
+              {{ b.cover | image_url: width: 920 | image_tag: loading: 'lazy', widths: '360, 560, 740, 920', sizes: '(min-width: 1280px) 460px, (min-width: 641px) 31vw, 82vw', alt: b.cover.alt }}
+            {%- endif -%}
+            <span class="fla-card__shine" aria-hidden="true"></span>
+            <span class="fla-card__no" aria-hidden="true">P/{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+            <span class="fla-card__badge">
+              {%- if b.video != blank -%}{% render 'fla-icon', icon: 'play' %}Film · {% endif -%}
+              {{ nimg | plus: 1 }} billeder
+            </span>
+            <div class="fla-card__cap">
+              <h3>{{ b.title | escape }}</h3>
+              <p>{{ b.sub | escape }}</p>
+            </div>
+          </div>
+        </a>
+        {%- assign steps = b.steps | split: ',' -%}
+        {%- if steps.size > 0 -%}<ul class="fla-card__steps" aria-label="Arbejdstrin">{%- for st in steps -%}<li>{{ st | strip | escape }}</li>{%- endfor -%}</ul>{%- endif -%}
+        {%- if b.link != blank -%}<a class="fla-card__more" href="{{ b.link }}">{{ s.more_label | escape }} {% render 'fla-icon', icon: 'arrow' %}</a>{%- endif -%}
+        <template>
+          <div class="fla-lb__slide">{{ b.cover | image_url: width: 1800 | image_tag: loading: 'lazy', widths: '800, 1200, 1800', sizes: '100vw', alt: b.cover.alt }}</div>
+          {%- if b.video != blank -%}
+            {%- capture vurl -%}{%- render 'fla-video-src', video: b.video, max: 1080 -%}{%- endcapture -%}
+            <div class="fla-lb__slide"><video controls playsinline preload="metadata" {% if b.video.preview_image %}poster="{{ b.video.preview_image | image_url: width: 1280 }}"{% endif %} aria-label="{{ b.video.alt | default: b.title | escape }}"><source src="{{ vurl | strip }}" type="video/mp4"></video></div>
+          {%- endif -%}
+          {%- for i in (1..6) -%}
+            {%- assign ik = 'image' | append: i -%}
+            {%- if b[ik] != blank -%}<div class="fla-lb__slide">{{ b[ik] | image_url: width: 1800 | image_tag: loading: 'lazy', widths: '800, 1200, 1800', sizes: '100vw', alt: b[ik].alt }}</div>{%- endif -%}
+          {%- endfor -%}
+        </template>
+      </li>
+    {%- endfor -%}
+  </ul>
+  <div class="fla-wrap fla-proj__all">
+    <a class="fla-link" href="{{ s.all_link }}">{{ s.all_label | escape }} {% render 'fla-icon', icon: 'arrow' %}</a>
+  </div>
+
+  <dialog class="fla-lb" data-fla-lb aria-labelledby="fla-lb-title">
+    <div class="fla-lb__top">
+      <div class="fla-lb__title"><h2 id="fla-lb-title" data-lb-title></h2><p data-lb-sub></p></div>
+      <span class="fla-lb__count" data-lb-count aria-live="polite"></span>
+      <button type="button" class="fla-iconbtn" data-lb-close aria-label="Luk">{% render 'fla-icon', icon: 'close' %}</button>
+    </div>
+    <div class="fla-lb__stage">
+      <div class="fla-lb__track"></div>
+      <button type="button" class="fla-iconbtn fla-lb__prev" data-lb-prev aria-label="Forrige billede">{% render 'fla-icon', icon: 'prev' %}</button>
+      <button type="button" class="fla-iconbtn fla-lb__next" data-lb-next aria-label="Næste billede">{% render 'fla-icon', icon: 'next' %}</button>
+    </div>
+    <div class="fla-lb__foot">
+      <p class="fla-lb__note" data-lb-note></p>
+      <a class="fla-btn fla-btn--ghost fla-btn--sm" data-lb-link href="#">{{ s.more_label | escape }} {% render 'fla-icon', icon: 'arrow' %}</a>
+      <a class="fla-btn fla-btn--sm" href="#fla-kontakt" data-fla-cta="lightbox_forespoerg" onclick="this.closest('dialog').close()">{{ s.lb_cta | escape }}</a>
+    </div>
+  </dialog>
+</section>
+
+{% schema %}
+{
+  "name": "Kampagne: projekter",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "ref", "label": "Overlinje", "default": "04 · Dokumenterede opgaver" },
+    { "type": "text", "id": "heading", "label": "Overskrift", "default": "Se arbejdet, før I ringer." },
+    { "type": "textarea", "id": "lead", "label": "Tekst", "default": "Billeder og film fra egne opgaver – fra afrensning og spartel til færdig lak. Intet er stockmateriale, og lakken er ikke efterbehandlet i billedredigering." },
+    { "type": "text", "id": "count_label", "label": "Tæller", "default": "projekter" },
+    { "type": "text", "id": "more_label", "label": "Link til projektside", "default": "Hele projektet" },
+    { "type": "text", "id": "lb_cta", "label": "Knap i lightbox", "default": "Forespørg på en periode" },
+    { "type": "text", "id": "all_label", "label": "Link til arkiv", "default": "Alle projekter og kategorier" },
+    { "type": "url", "id": "all_link", "label": "Arkivside" }
+  ],
+  "blocks": [
+    { "type": "project", "name": "Projekt", "settings": [
+      { "type": "text", "id": "key", "label": "Nøgle" },
+      { "type": "text", "id": "title", "label": "Titel" },
+      { "type": "text", "id": "sub", "label": "Undertitel" },
+      { "type": "text", "id": "steps", "label": "Arbejdstrin (adskilt med komma)" },
+      { "type": "textarea", "id": "note", "label": "Note i lightbox" },
+      { "type": "url", "id": "link", "label": "Projektside" },
+      { "type": "image_picker", "id": "cover", "label": "Forsidebillede (4:5)" },
+      { "type": "video", "id": "video", "label": "Film" },
+      { "type": "image_picker", "id": "image1", "label": "Billede 1" },
+      { "type": "image_picker", "id": "image2", "label": "Billede 2" },
+      { "type": "image_picker", "id": "image3", "label": "Billede 3" },
+      { "type": "image_picker", "id": "image4", "label": "Billede 4" },
+      { "type": "image_picker", "id": "image5", "label": "Billede 5" },
+      { "type": "image_picker", "id": "image6", "label": "Billede 6" }
+    ] }
+  ],
+  "max_blocks": 12,
+  "presets": [{ "name": "Kampagne: projekter" }]
+}
+{% endschema %}

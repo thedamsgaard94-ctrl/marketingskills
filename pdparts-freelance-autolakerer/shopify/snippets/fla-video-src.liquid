@@ -1,0 +1,21 @@
+{%- comment -%} Returnerer URL til den bedste mp4-version af en Shopify-video op til en given højde. {% render 'fla-video-src', video: v, max: 720 %} {%- endcomment -%}
+{%- liquid
+  assign best = ''
+  assign best_h = 0
+  assign lim = max | default: 720
+  for s in video.sources
+    if s.format == 'mp4' and s.height <= lim and s.height > best_h
+      assign best = s.url
+      assign best_h = s.height
+    endif
+  endfor
+  if best == blank
+    for s in video.sources
+      if s.format == 'mp4'
+        assign best = s.url
+        break
+      endif
+    endfor
+  endif
+  echo best
+-%}

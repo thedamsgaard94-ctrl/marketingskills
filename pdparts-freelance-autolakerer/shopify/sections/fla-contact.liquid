@@ -1,0 +1,184 @@
+{%- comment -%}
+  Forespørgselsformular på Shopifys egen kontaktformular. Henvendelsen sendes til butikkens
+  kontakt-e-mail (Indstillinger › Butiksoplysninger). Succes vises kun, når Shopify har
+  bekræftet afsendelsen (form.posted_successfully?). Shopify tilføjer selv hCaptcha-spamtjek.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign phone = s.phone | strip
+  assign tel = phone | remove: ' ' | remove: '-'
+  assign area_lines = s.areas | newline_to_br | split: '<br />'
+-%}
+<section class="fla-sec fla-sec--k1" id="fla-kontakt" aria-labelledby="fla-ct-h">
+  <div class="fla-wrap">
+    <ol class="fla-steps" aria-label="{{ s.steps_label | escape }}">
+      {%- for block in section.blocks -%}
+        <li class="fla-rv" style="--d:{{ forloop.index0 | times: 90 }}ms" {{ block.shopify_attributes }}>
+          <span class="fla-mono">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+          <h3>{{ block.settings.title | escape }}</h3>
+          <p>{{ block.settings.text | escape }}</p>
+        </li>
+      {%- endfor -%}
+    </ol>
+
+    <div class="fla-ct">
+      <div class="fla-ct__left">
+        <p class="fla-ref">{{ s.ref | escape }}</p>
+        <h2 class="fla-h2" id="fla-ct-h">{{ s.heading | escape }}</h2>
+        <p class="fla-lead">{{ s.lead | escape }}</p>
+        {%- if phone != blank -%}
+          <a class="fla-ct__tel" href="tel:{{ tel }}" data-loc="kontakt">
+            <small>{{ s.phone_label | escape }}</small>
+            <strong>{% render 'fla-icon', icon: 'phone' %}{{ phone | escape }}</strong>
+          </a>
+        {%- endif -%}
+        {%- if s.email != blank -%}
+          <a class="fla-link fla-ct__mail" href="mailto:{{ s.email }}" data-loc="kontakt">{% render 'fla-icon', icon: 'mail' %} {{ s.email | escape }}</a>
+        {%- endif -%}
+        <p class="fla-ct__note">{{ s.note | escape | newline_to_br }}</p>
+      </div>
+
+      <div class="fla-form" id="fla-formular">
+        {%- form 'contact', id: 'fla-contact-form', class: 'fla-form__el' -%}
+          {%- if form.posted_successfully? -%}
+            <div class="fla-ok" data-fla-success="kontakt" tabindex="-1" role="status">
+              <span class="fla-ok__mark">{% render 'fla-icon', icon: 'check' %}</span>
+              <h3>{{ s.ok_heading | escape }}</h3>
+              <p>{{ s.ok_text | escape }}</p>
+              {%- if phone != blank -%}<a class="fla-btn fla-btn--ghost" href="tel:{{ tel }}" data-loc="kvittering">{% render 'fla-icon', icon: 'phone' %} {{ phone | escape }}</a>{%- endif -%}
+            </div>
+          {%- else -%}
+            {%- if form.errors -%}
+              <div class="fla-alert" role="alert">
+                <strong>{{ s.err_heading | escape }}</strong>
+                {{ form.errors | default_errors }}
+              </div>
+            {%- endif -%}
+            <input type="hidden" name="contact[Henvendelse]" value="Kampagneside: Freelance autolakerer">
+            <input type="hidden" name="contact[Hero-version]" value="ukendt" data-fla-variant>
+            <input type="hidden" name="contact[Kilde]" value="direkte" data-fla-source>
+
+            <fieldset class="fla-fs">
+              <legend><span>01</span> {{ s.fs1 | escape }}</legend>
+              <div class="fla-fields">
+                <div class="fla-f">
+                  <label for="fla-virk">Virksomhed <span class="fla-req" aria-hidden="true">*</span></label>
+                  <input id="fla-virk" name="contact[Virksomhed]" type="text" autocomplete="organization" required aria-describedby="fla-virk-e">
+                  <span class="fla-err" id="fla-virk-e"></span>
+                </div>
+                <div class="fla-f">
+                  <label for="fla-navn">Kontaktperson <span class="fla-opt-tag">(valgfri)</span></label>
+                  <input id="fla-navn" name="contact[name]" type="text" autocomplete="name" value="{{ form.name | escape }}">
+                </div>
+                <div class="fla-f">
+                  <label for="fla-tlf">Telefon <span class="fla-req" aria-hidden="true">*</span></label>
+                  <input id="fla-tlf" name="contact[phone]" type="tel" inputmode="tel" autocomplete="tel" required aria-describedby="fla-tlf-e" value="{{ form.phone | escape }}">
+                  <span class="fla-err" id="fla-tlf-e"></span>
+                </div>
+                <div class="fla-f">
+                  <label for="fla-mail">E-mail <span class="fla-req" aria-hidden="true">*</span></label>
+                  <input id="fla-mail" name="contact[email]" type="email" autocomplete="email" spellcheck="false" required aria-describedby="fla-mail-e" value="{{ form.email | escape }}">
+                  <span class="fla-err" id="fla-mail-e"></span>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="fla-fs">
+              <legend><span>02</span> {{ s.fs2 | escape }}</legend>
+              <div class="fla-fields">
+                <div class="fla-f">
+                  <label for="fla-sted">Arbejdssted / postnummer <span class="fla-opt-tag">(valgfri)</span></label>
+                  <input id="fla-sted" name="contact[Arbejdssted]" type="text" autocomplete="postal-code" placeholder="Fx 8900 Randers">
+                </div>
+                <div class="fla-f">
+                  <label for="fla-start">Ønsket startdato <span class="fla-opt-tag">(valgfri)</span></label>
+                  <input id="fla-start" name="contact[Startdato]" type="date">
+                </div>
+                <div class="fla-f">
+                  <label for="fla-varighed">Forventet varighed <span class="fla-opt-tag">(valgfri)</span></label>
+                  <select id="fla-varighed" name="contact[Varighed]">
+                    <option value="">Vælg</option>
+                    {%- assign durs = s.durations | newline_to_br | split: '<br />' -%}
+                    {%- for dd in durs -%}{%- assign t = dd | strip -%}{%- if t != blank -%}<option>{{ t | escape }}</option>{%- endif -%}{%- endfor -%}
+                  </select>
+                </div>
+                <div class="fla-f">
+                  <label for="fla-lak">Laksystem <span class="fla-opt-tag">(valgfri)</span></label>
+                  <input id="fla-lak" name="contact[Laksystem]" type="text" placeholder="Fx fabrikat og serie">
+                </div>
+                <div class="fla-f fla-f--wide" role="group" aria-labelledby="fla-omr-l">
+                  <span class="fla-f__l" id="fla-omr-l" style="font-size:14px;font-weight:600">Opgavetype <span class="fla-opt-tag" style="font-weight:400;color:var(--w-3);font-size:13px">(vælg gerne flere)</span></span>
+                  <div class="fla-chips">
+                    {%- for line in area_lines -%}
+                      {%- assign p = line | strip | split: '|' -%}
+                      {%- if p.size == 2 -%}
+                        {%- assign k = p[0] | strip | handleize -%}
+                        <label class="fla-chip"><input type="checkbox" name="contact[Opgave: {{ p[1] | strip | escape }}]" value="Ja" data-need="{{ k }}"><span>{{ p[1] | strip | escape }}</span></label>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  </div>
+                </div>
+                <div class="fla-f fla-f--wide">
+                  <label for="fla-besk">Bemærkninger <span class="fla-opt-tag">(valgfri)</span></label>
+                  <textarea id="fla-besk" name="contact[body]" rows="4" placeholder="{{ s.body_placeholder | escape }}">{{ form.body | escape }}</textarea>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="fla-hp" aria-hidden="true">
+              <label for="fla-hp">Lad dette felt være tomt</label>
+              <input id="fla-hp" name="fla_hp" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <div class="fla-form__foot">
+              <p class="fla-form__legal">{{ s.legal | escape }}{% if shop.privacy_policy %} <a href="{{ shop.privacy_policy.url }}">Privatlivspolitik</a>.{% endif %}</p>
+              <button class="fla-btn" type="submit"><span data-label>{{ s.submit | escape }}</span> {% render 'fla-icon', icon: 'arrow' %}</button>
+            </div>
+          {%- endif -%}
+        {%- endform -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="fla-bar" data-fla-bar aria-hidden="true">
+  {%- if phone != blank -%}<a class="fla-btn fla-btn--ghost" href="tel:{{ tel }}" data-loc="mobilbjaelke">{% render 'fla-icon', icon: 'phone' %} {{ s.bar_call | escape }}</a>{%- endif -%}
+  <a class="fla-btn" href="#fla-formular" data-fla-cta="mobilbjaelke">{{ s.bar_send | escape }}</a>
+</div>
+
+{% schema %}
+{
+  "name": "Kampagne: kontakt",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "steps_label", "label": "Proces, skærmlæsertekst", "default": "Sådan foregår det" },
+    { "type": "text", "id": "ref", "label": "Overlinje", "default": "08 · Forespørg på en periode" },
+    { "type": "text", "id": "heading", "label": "Overskrift", "default": "Hvornår mangler I folk?" },
+    { "type": "textarea", "id": "lead", "label": "Tekst", "default": "Send startdato, arbejdssted og hvad der skal laves. Så vender vi tilbage om ledighed og pris. Forespørgslen er uforpligtende." },
+    { "type": "text", "id": "phone_label", "label": "Telefon, overlinje", "default": "Ring direkte" },
+    { "type": "text", "id": "phone", "label": "Telefonnummer", "default": "+45 52 90 73 67" },
+    { "type": "text", "id": "email", "label": "E-mail (valgfri, vises som link)" },
+    { "type": "textarea", "id": "note", "label": "Note", "default": "PDParts · Sennelsgade 21, 8900 Randers C\nCVR 44800640" },
+    { "type": "text", "id": "fs1", "label": "Felter, gruppe 1", "default": "Hvem er I?" },
+    { "type": "text", "id": "fs2", "label": "Felter, gruppe 2", "default": "Opgave og periode" },
+    { "type": "textarea", "id": "durations", "label": "Varighed (én pr. linje)", "default": "1–2 dage\n3–5 dage\n1–2 uger\nMere end 2 uger\nLøbende aftale\nVed ikke endnu" },
+    { "type": "textarea", "id": "areas", "label": "Opgavetyper (nøgle|navn pr. linje)", "info": "Nøglerne skal matche områderne i sektionen Kampagne: kapacitet.", "default": "forarbejde|Forarbejde\nspartling|Spartling og slibning\ngrunding|Grunding og fylder\nafdaekning|Afdækning\nkabine|Kabinearbejde\nskadeslakering|Skadeslakering\nkomplet|Komplette lakopgaver\nferie|Ferieafløsning\nakut|Akut personalemangel\nlangvarig|Længerevarende udlejning" },
+    { "type": "text", "id": "body_placeholder", "label": "Bemærkninger, pladsholder", "default": "Fx antal biler eller løsdele, igangværende skadesager, arbejdstider" },
+    { "type": "text", "id": "legal", "label": "Tekst ved knap", "default": "Vi bruger kun oplysningerne til at besvare forespørgslen." },
+    { "type": "text", "id": "submit", "label": "Knaptekst", "default": "Send forespørgsel" },
+    { "type": "text", "id": "err_heading", "label": "Fejl, overskrift", "default": "Forespørgslen blev ikke sendt." },
+    { "type": "text", "id": "ok_heading", "label": "Kvittering, overskrift", "default": "Tak – forespørgslen er sendt." },
+    { "type": "textarea", "id": "ok_text", "label": "Kvittering, tekst", "default": "Vi har modtaget jeres forespørgsel og vender tilbage. Haster det, så ring direkte." },
+    { "type": "text", "id": "bar_call", "label": "Mobilbjælke, ring", "default": "Ring op" },
+    { "type": "text", "id": "bar_send", "label": "Mobilbjælke, send", "default": "Forespørg" }
+  ],
+  "blocks": [
+    { "type": "step", "name": "Procestrin", "settings": [
+      { "type": "text", "id": "title", "label": "Titel" },
+      { "type": "textarea", "id": "text", "label": "Tekst" }
+    ] }
+  ],
+  "max_blocks": 4,
+  "presets": [{ "name": "Kampagne: kontakt" }]
+}
+{% endschema %}

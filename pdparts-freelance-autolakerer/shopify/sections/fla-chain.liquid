@@ -1,0 +1,61 @@
+{%- assign s = section.settings -%}
+<section class="fla-sec fla-sec--k1 fla-chain" id="fla-produktion" aria-labelledby="fla-chain-h">
+  <div class="fla-wrap">
+    <div class="fla-sec__head">
+      <p class="fla-ref fla-rv">{{ s.ref | escape }}</p>
+      <h2 class="fla-h2 fla-rv" id="fla-chain-h" style="--d:80ms">{{ s.heading | escape }}</h2>
+      <p class="fla-lead fla-rv" style="--d:160ms">{{ s.lead | escape }}</p>
+    </div>
+    <ol class="fla-chain__line" aria-label="Arbejdstrin i lakafdelingen">
+      <li class="fla-chain__flow" aria-hidden="true" role="presentation"></li>
+      {%- for block in section.blocks -%}
+        {%- assign st = block.settings.state -%}
+        <li class="fla-st fla-st--{{ st }}" style="--d:{{ forloop.index0 | times: 140 }}ms" {{ block.shopify_attributes }}>
+          {%- if st == 'gap' and block.settings.flag != blank -%}<span class="fla-st__flag">{{ block.settings.flag | escape }}</span>{%- endif -%}
+          <span class="fla-st__dot" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+          <div class="fla-st__body">
+            <h3>{{ block.settings.title | escape }}{%- if st == 'gap' -%}<span class="fla-sr"> – mangler bemanding</span>{%- elsif st == 'wait' -%}<span class="fla-sr"> – venter</span>{%- endif -%}</h3>
+            <p>{{ block.settings.text | escape }}</p>
+          </div>
+        </li>
+      {%- endfor -%}
+    </ol>
+    <div class="fla-chain__out">
+      <ul>
+        {%- assign lines = s.effects | newline_to_br | split: '<br />' -%}
+        {%- for l in lines -%}{%- assign t = l | strip -%}{%- if t != blank -%}<li class="fla-rv" style="--d:{{ forloop.index0 | times: 90 }}ms">{{ t | escape }}</li>{%- endif -%}{%- endfor -%}
+      </ul>
+      <div class="fla-chain__answer fla-rv">
+        <p>{{ s.answer | escape }} <em>{{ s.answer_em | escape }}</em></p>
+        <a class="fla-link" href="#fla-kapacitet" data-fla-cta="chain_kapacitet">{{ s.link | escape }} {% render 'fla-icon', icon: 'arrow-down' %}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Kampagne: produktionskæde",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "ref", "label": "Overlinje", "default": "01 · Problemet" },
+    { "type": "text", "id": "heading", "label": "Overskrift", "default": "Når ét led mangler, står resten stille." },
+    { "type": "textarea", "id": "lead", "label": "Tekst", "default": "En lakafdeling er en kæde. Mangler der folk til forarbejdet, venter kabinen. Står kabinen, venter montering og aflevering." },
+    { "type": "textarea", "id": "effects", "label": "Konsekvenser (én pr. linje)", "default": "Biler holder længere i hallen end planlagt\nKabinen står tom, mens forarbejdet venter\nAfleveringer til kunder og forsikring skrider\nDe lakerere, I har, løber hurtigere" },
+    { "type": "text", "id": "answer", "label": "Svar", "default": "Lej en autolakerer til" },
+    { "type": "text", "id": "answer_em", "label": "Svar, fremhævet", "default": "det led, der mangler." },
+    { "type": "text", "id": "link", "label": "Linktekst", "default": "Vælg, hvor I mangler kapacitet" }
+  ],
+  "blocks": [
+    { "type": "step", "name": "Arbejdstrin", "settings": [
+      { "type": "text", "id": "title", "label": "Titel" },
+      { "type": "text", "id": "text", "label": "Tekst" },
+      { "type": "select", "id": "state", "label": "Status", "default": "ok", "options": [
+        { "value": "ok", "label": "Kører" }, { "value": "gap", "label": "Mangler folk" }, { "value": "wait", "label": "Venter" } ] },
+      { "type": "text", "id": "flag", "label": "Markering (ved Mangler folk)", "default": "Mangler folk" }
+    ] }
+  ],
+  "max_blocks": 6,
+  "presets": [{ "name": "Kampagne: produktionskæde" }]
+}
+{% endschema %}

@@ -1,0 +1,67 @@
+{%- comment -%}
+  Signatur "Kabinelys": et lysrør glider hen over den nylakerede flade, mens man scroller,
+  og afslører det faktiske, uredigerede billede. Ingen efterbehandling af lakken.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+<section class="fla-sig" id="fla-kabinelys" data-fla-sig aria-labelledby="fla-sig-h">
+  <div class="fla-wrap fla-sig__stage">
+    <div class="fla-sig__img">
+      {%- if s.image != blank -%}
+        {{ s.image | image_url: width: 1920 | image_tag: loading: 'lazy', widths: '640, 960, 1280, 1600, 1920', sizes: '100vw', alt: s.image.alt }}
+      {%- endif -%}
+    </div>
+    <div class="fla-sig__veil" aria-hidden="true"></div>
+    <div class="fla-sig__beam" aria-hidden="true"></div>
+    <div class="fla-sig__copy">
+      <p class="fla-ref">{{ s.ref | escape }}</p>
+      <h2 class="fla-display fla-sig__big" id="fla-sig-h"><span>{{ s.big1 | escape }}</span><span>{{ s.big2 | escape }}</span></h2>
+      <p class="fla-lead">{{ s.lead | escape }}</p>
+    </div>
+    {%- assign rows = s.spec | newline_to_br | split: '<br />' -%}
+    <dl class="fla-sig__spec">
+      {%- for r in rows -%}{%- assign p = r | strip | split: '|' -%}{%- if p.size == 2 -%}<div><dt>{{ p[0] | escape }}</dt><dd>{{ p[1] | escape }}</dd></div>{%- endif -%}{%- endfor -%}
+    </dl>
+  </div>
+  <div class="fla-wrap fla-sig__row">
+    <div class="fla-sig__thumbs">
+      {%- for i in (1..2) -%}
+        {%- assign ik = 'thumb' | append: i -%}{%- assign ck = 'thumb' | append: i | append: '_cap' -%}
+        {%- if s[ik] != blank -%}
+          <figure class="fla-rv" style="--d:{{ i | times: 100 }}ms">
+            {{ s[ik] | image_url: width: 900 | image_tag: loading: 'lazy', widths: '400, 600, 900', sizes: '(min-width: 1024px) 28vw, 50vw', alt: s[ik].alt }}
+            <figcaption>{{ s[ck] | escape }}</figcaption>
+          </figure>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+    <div class="fla-sig__film fla-rv">
+      <p>{{ s.film_text | escape }}</p>
+      {%- if s.film_project != blank -%}
+        <button type="button" class="fla-btn fla-btn--ghost" data-fla-jump="{{ s.film_project | escape }}">{% render 'fla-icon', icon: 'play' %} {{ s.film_label | escape }}</button>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Kampagne: kabinelys",
+  "tag": "div",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Hovedbillede (færdig flade)" },
+    { "type": "text", "id": "ref", "label": "Overlinje", "default": "03 · Udlejningsopgave · 3-lagslakering" },
+    { "type": "text", "id": "big1", "label": "Stor tekst, linje 1", "default": "Tre lag." },
+    { "type": "text", "id": "big2", "label": "Stor tekst, linje 2", "default": "46V." },
+    { "type": "textarea", "id": "lead", "label": "Tekst", "default": "Soul Red Crystal Metallic lakeres i tre lag: grundfarve, transparent farvelag og klarlak. Opgaven blev udført som indlejet autolakerer i kundens lakafdeling – forskærmen på bilen og forkofangeren afmonteret på stativ." },
+    { "type": "textarea", "id": "spec", "label": "Data (Label|Værdi pr. linje)", "default": "Farve|Soul Red Crystal Metallic 46V\nOpbygning|3-lag\nDele|Forskærm og forkofanger\nArbejdssted|Kundens lakafdeling" },
+    { "type": "image_picker", "id": "thumb1", "label": "Billede 1" },
+    { "type": "text", "id": "thumb1_cap", "label": "Billedtekst 1", "default": "Forskærm afdækket og klargjort" },
+    { "type": "image_picker", "id": "thumb2", "label": "Billede 2" },
+    { "type": "text", "id": "thumb2_cap", "label": "Billedtekst 2", "default": "Forkofanger lakeret på stativ" },
+    { "type": "textarea", "id": "film_text", "label": "Tekst ved film", "default": "Se hele opgaven i film og billeder: fra afdækning til færdig 3-lagsflade – sammen med de tre øvrige udlejningsopgaver." },
+    { "type": "text", "id": "film_label", "label": "Knaptekst", "default": "Se udlejningsopgaverne" },
+    { "type": "text", "id": "film_project", "label": "Åbner projekt (nøgle)", "default": "udlejning" }
+  ],
+  "presets": [{ "name": "Kampagne: kabinelys" }]
+}
+{% endschema %}

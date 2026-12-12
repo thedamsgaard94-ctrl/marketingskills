@@ -1,0 +1,35 @@
+{%- liquid
+  assign phone = section.settings.phone | strip
+  assign tel = phone | remove: ' ' | remove: '-'
+-%}
+<header class="fla-hdr">
+  <div class="fla-wrap fla-hdr__in">
+    <a class="fla-logo" href="{{ routes.root_url }}">
+      <b>PD<span>Parts</span></b>
+      {%- if section.settings.tag != blank -%}<small>{{ section.settings.tag | escape }}</small>{%- endif -%}
+    </a>
+    {%- if phone != blank -%}
+      <a class="fla-hdr__tel" href="tel:{{ tel }}" data-loc="header">
+        {%- render 'fla-icon', icon: 'phone' -%}
+        <span><small>Ring direkte</small>{{ phone | escape }}</span><span class="fla-sr fla-hdr__srtel">Ring {{ phone | escape }}</span>
+      </a>
+    {%- endif -%}
+    {%- if section.settings.cta != blank -%}
+      <a class="fla-btn fla-btn--sm" href="#fla-kontakt" data-fla-cta="header">{{ section.settings.cta | escape }}</a>
+    {%- endif -%}
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Kampagne: header",
+  "class": "fla-sticky",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "tag", "label": "Tekst ved logo", "default": "Freelance autolakerer" },
+    { "type": "text", "id": "phone", "label": "Telefonnummer", "default": "+45 52 90 73 67" },
+    { "type": "text", "id": "cta", "label": "Knaptekst", "default": "Forespørg" }
+  ],
+  "presets": [{ "name": "Kampagne: header" }]
+}
+{% endschema %}
