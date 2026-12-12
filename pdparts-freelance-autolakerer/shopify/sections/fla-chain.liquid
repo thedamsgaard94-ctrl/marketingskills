@@ -1,9 +1,8 @@
 {%- assign s = section.settings -%}
-<section class="fla-sec fla-sec--k1 fla-chain" id="fla-produktion" aria-labelledby="fla-chain-h">
+<section class="fla-sec fla-sec--k1 fla-chain fla-fold-sec" id="fla-produktion" aria-labelledby="fla-chain-h">
+  {% render 'fla-fold-open', ref: s.ref, title: s.heading, hid: 'fla-chain-h' %}
   <div class="fla-wrap">
     <div class="fla-sec__head">
-      <p class="fla-ref fla-rv">{{ s.ref | escape }}</p>
-      <h2 class="fla-h2 fla-rv" id="fla-chain-h" style="--d:80ms">{{ s.heading | escape }}</h2>
       <p class="fla-lead fla-rv" style="--d:160ms">{{ s.lead | escape }}</p>
     </div>
     <ol class="fla-chain__line" aria-label="Arbejdstrin i lakafdelingen">
@@ -31,7 +30,8 @@
       </div>
     </div>
   </div>
-</section>
+{% render 'fla-fold-close' %}
+  </section>
 
 {% schema %}
 {

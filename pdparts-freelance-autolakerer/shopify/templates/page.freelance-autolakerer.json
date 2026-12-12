@@ -227,7 +227,6 @@
             "sub": "4 opgaver · i kundens lakafdeling",
             "steps": "Skadeslakering, Afdækning, 3-lag 46V, Løsdele",
             "note": "Fire opgaver som indlejet autolakerer: grå VW (højre bagdør og bagskærm), hvid stationcar, metalramme samt forskærm og forkofanger i Soul Red Crystal Metallic 46V.",
-            "link": "/pages/freelance-udlejningsopgaver",
             "cover": "shopify://shop_images/pdparts-fla-udl-46v-kofanger.webp",
             "video": "shopify://files/videos/pdparts-udlejning-46v-16x9.mp4",
             "image1": "shopify://shop_images/pdparts-fla-udl-vw-afdaekket.webp",
@@ -246,7 +245,6 @@
             "sub": "Turbo-bagskærme · gul højglans",
             "steps": "Svejsning, Fuldspartling, Grunder, Lakering ind- og udvendigt",
             "note": "Påsvejsede brede Turbo-bagskærme, fuldspartling af karrosseriet og lakering indvendigt og udvendigt i gul højglans.",
-            "link": "/pages/freelance-gul-hoejglanslakering",
             "cover": "shopify://shop_images/af4e0033a116_pdparts-porsche-911-cover.jpg",
             "video": "shopify://files/videos/pdparts-freelance-porsche-911.mp4",
             "image1": "shopify://shop_images/pdparts-freelance-911-01.webp",
@@ -265,7 +263,6 @@
             "sub": "Afrensning · rød højglans",
             "steps": "Afrensning til bart stål, Epoxygrunder, Spartel, Lakering",
             "note": "Den gamle lakopbygning blev fjernet på hele karrosseriet. Derefter epoxygrunder, spartel og profilslibning, fornyet epoxygrunder, rød baselak og klarlak.",
-            "link": "/pages/freelance-ford-mustang",
             "cover": "shopify://shop_images/e8a03a3219b7_1000014269.webp",
             "video": "shopify://files/videos/pdparts-freelance-ford-mustang.mp4",
             "image1": "shopify://shop_images/pdparts-fla-afrensning.webp",
@@ -282,7 +279,6 @@
             "sub": "To biler · mørkegrøn",
             "steps": "Nedslibning, Epoxygrunder, Spartel, Fylder, Lakering",
             "note": "Begge biler blev slebet ned og epoxygrundet før og efter spartling, derefter fylder, baselak og klarlak. Filmen viser forarbejdet.",
-            "link": "/pages/freelance-datsun-z",
             "cover": "shopify://shop_images/8ff3b90f7538_pdparts-datsun-z-cover.jpg",
             "video": "shopify://files/videos/pdparts-freelance-datsun-z.mp4",
             "image1": "shopify://shop_images/pdparts-fla-datsun-nedslibning.webp",
@@ -297,7 +293,6 @@
             "sub": "Tofarvet · rød og sort",
             "steps": "Afdækning, Spartel, Fylder, Tofarvet lakering",
             "note": "Karrosseri og løsdele klargjort til tofarvet lakering: spartling, fylder, rød og sort baselak samt klarlak.",
-            "link": "/pages/freelance-toyota-mr2",
             "cover": "shopify://shop_images/2b50470bbb31_pdparts-toyota-mr2-cover.jpg",
             "video": "shopify://files/videos/pdparts-freelance-toyota-mr2.mp4",
             "image1": "shopify://shop_images/pdparts-freelance-mr2-01.webp",
@@ -315,7 +310,6 @@
             "sub": "Hvid 3-lags perlemor",
             "steps": "Rustreparation, Epoxygrunder, Spartel, 3-lag perlemor",
             "note": "Rustskader udbedret og epoxygrundet. Efter spartel og fylder: grundfarve, effektlag og klarlak i hvid perlemor.",
-            "link": "/pages/freelance-store-hvide-lakflader",
             "cover": "shopify://shop_images/pdparts-fla-gm-perlemor.webp",
             "video": "shopify://files/videos/pdparts-freelance-gm-hvid-perlemor.mp4"
           }
@@ -328,7 +322,6 @@
             "sub": "Rød højglans",
             "steps": "Slibning, Spartel, Baselak, Klarlak",
             "note": "Slibning af den eksisterende lak, spartling og lakering med rød baselak og klarlak. Fotograferet inden slutmontering.",
-            "link": "/pages/freelance-bmw-roed-hoejglans",
             "cover": "shopify://shop_images/36e56450388f_1000017415.webp",
             "image1": "shopify://shop_images/pdparts-fla-bmw-side.webp"
           }
@@ -341,7 +334,6 @@
             "sub": "Sort uni",
             "steps": "Spartel, Fylder, Sort unilak",
             "note": "Karrosseriet var grundet i sort ved modtagelsen. Opgaven omfattede spartling, slibning, fylder og lakering i sort uni.",
-            "link": "/pages/freelance-veteranbil",
             "cover": "shopify://shop_images/e5ee9e8d3d4e_1000005302.webp",
             "video": "shopify://files/videos/pdparts-freelance-veteranbil.mp4",
             "image1": "shopify://shop_images/pdparts-fla-veteran-grundet.webp",
@@ -356,7 +348,6 @@
             "sub": "Nedslibning · grå grunder",
             "steps": "Nedslibning, Grunder",
             "note": "Billeder og film viser nedslibning og grå grunder – ikke den færdige lakering.",
-            "link": "/pages/freelance-jetski",
             "cover": "shopify://shop_images/pdparts-fla-jetski-grunder.webp",
             "video": "shopify://files/videos/pdparts-jetski-grunder.mp4"
           }
@@ -373,9 +364,7 @@
         "project_08",
         "project_09"
       ],
-      "settings": {
-        "all_link": "/pages/freelance"
-      }
+      "settings": {}
     },
     "sequence": {
       "type": "fla-sequence",
@@ -460,9 +449,7 @@
         "stage_06",
         "stage_07"
       ],
-      "settings": {
-        "link": "/pages/freelance-gul-hoejglanslakering"
-      }
+      "settings": {}
     },
     "compare": {
       "type": "fla-compare",

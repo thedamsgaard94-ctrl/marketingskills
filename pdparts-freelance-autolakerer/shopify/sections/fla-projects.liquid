@@ -1,9 +1,8 @@
 {%- assign s = section.settings -%}
-<section class="fla-sec fla-sec--k1" id="fla-projekter" aria-labelledby="fla-proj-h">
+<section class="fla-sec fla-sec--k1 fla-fold-sec" id="fla-projekter" aria-labelledby="fla-proj-h">
+  {% render 'fla-fold-open', ref: s.ref, title: s.heading, hid: 'fla-proj-h' %}
   <div class="fla-wrap">
     <div class="fla-sec__head">
-      <p class="fla-ref fla-rv">{{ s.ref | escape }}</p>
-      <h2 class="fla-h2 fla-rv" id="fla-proj-h" style="--d:80ms">{{ s.heading | escape }}</h2>
       <p class="fla-lead fla-rv" style="--d:160ms">{{ s.lead | escape }}</p>
     </div>
     <div class="fla-proj__bar">
@@ -56,10 +55,13 @@
       </li>
     {%- endfor -%}
   </ul>
+  {%- if s.all_link != blank -%}
   <div class="fla-wrap fla-proj__all">
     <a class="fla-link" href="{{ s.all_link }}">{{ s.all_label | escape }} {% render 'fla-icon', icon: 'arrow' %}</a>
   </div>
+  {%- endif -%}
 
+  {% render 'fla-fold-close' %}
   <dialog class="fla-lb" data-fla-lb aria-labelledby="fla-lb-title">
     <div class="fla-lb__top">
       <div class="fla-lb__title"><h2 id="fla-lb-title" data-lb-title></h2><p data-lb-sub></p></div>

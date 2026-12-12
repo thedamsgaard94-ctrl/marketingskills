@@ -1,9 +1,8 @@
 {%- assign s = section.settings -%}
-<section class="fla-sec fla-sec--k0" id="fla-kapacitet" data-fla-needs aria-labelledby="fla-needs-h">
+<section class="fla-sec fla-sec--k0 fla-fold-sec" id="fla-kapacitet" data-fla-needs aria-labelledby="fla-needs-h">
+  {% render 'fla-fold-open', ref: s.ref, title: s.heading, hid: 'fla-needs-h' %}
   <div class="fla-wrap">
     <div class="fla-sec__head">
-      <p class="fla-ref fla-rv">{{ s.ref | escape }}</p>
-      <h2 class="fla-h2 fla-rv" id="fla-needs-h" style="--d:80ms">{{ s.heading | escape }}</h2>
       <p class="fla-lead fla-rv" style="--d:160ms">{{ s.lead | escape }}</p>
     </div>
     <div class="fla-needs__grid">
@@ -46,7 +45,8 @@
       </div>
     </div>
   </div>
-</section>
+{% render 'fla-fold-close' %}
+  </section>
 
 {% schema %}
 {

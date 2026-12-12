@@ -11,7 +11,7 @@ const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
 const p = await ctx.newPage();
 const errs = []; p.on('pageerror', (e) => errs.push(String(e)));
 await p.route('**/contact', (r) => r.fulfill({ status: 200, body: 'POSTED' }));
-await p.goto(BASE + '?utm_source=facebook&utm_campaign=test&v=b', { waitUntil: 'networkidle' });
+await p.goto(BASE + '?utm_source=facebook&utm_campaign=test&v=b', { waitUntil: 'networkidle' }); await p.evaluate(() => document.querySelectorAll('[data-fla-fold]').forEach(f => { f.open = true; }));
 ok('Variant B via ?v=b', (await p.textContent('#fla-h1')).includes('Dokumenteret'));
 ok('Hero-version i formular', (await p.inputValue('input[data-fla-variant]')) === 'B');
 ok('Kampagnekilde i formular', (await p.inputValue('input[data-fla-source]')).includes('source=facebook'));
@@ -63,7 +63,7 @@ ok('Gyldig formular sendes', true);
 ok('Valgte områder i POST', body.includes('contact[Opgave: Akut personalemangel]=Ja') && body.includes('contact[Opgave: Ferieafløsning]=Ja'), '');
 ok('Hero-version i POST', body.includes('contact[Hero-version]=B'));
 // sporing: ingen personoplysninger i dataLayer
-await p.goto(BASE, { waitUntil: 'networkidle' });
+await p.goto(BASE, { waitUntil: 'networkidle' }); await p.evaluate(() => document.querySelectorAll('[data-fla-fold]').forEach(f => { f.open = true; }));
 await p.fill('#fla-virk', 'Hemmelig ApS'); await p.click('a.fla-hdr__tel', { noWaitAfter: true }).catch(() => {});
 const dl = await p.evaluate(() => JSON.stringify(window.dataLayer || []));
 ok('dataLayer har hændelser', dl.includes('fla_phone_click') && dl.includes('fla_form_start'), dl.slice(0, 200));
@@ -72,13 +72,13 @@ ok('Ingen JS-fejl', errs.length === 0, errs.join(' | '));
 await ctx.close();
 // kvittering
 const c2 = await b.newContext({ viewport: { width: 390, height: 844 } }); const p2 = await c2.newPage();
-await p2.goto(BASE + 'index-success.html', { waitUntil: 'networkidle' });
+await p2.goto(BASE + 'index-success.html', { waitUntil: 'networkidle' }); await p2.evaluate(() => document.querySelectorAll('[data-fla-fold]').forEach(f => { f.open = true; }));
 const dl2 = await p2.evaluate(() => JSON.stringify(window.dataLayer || []));
 ok('Kvittering vises kun ved posted_successfully', await p2.locator('.fla-ok').isVisible());
 ok('fla_lead_submitted ved kvittering', dl2.includes('fla_lead_submitted'));
 await p2.locator('.fla-ok').scrollIntoViewIfNeeded(); await p2.waitForTimeout(400);
 await p2.screenshot({ path: OUT + 'kvittering-390.png' });
-await p2.goto(BASE, { waitUntil: 'networkidle' });
+await p2.goto(BASE, { waitUntil: 'networkidle' }); await p2.evaluate(() => document.querySelectorAll('[data-fla-fold]').forEach(f => { f.open = true; }));
 ok('Ingen lead-hændelse uden kvittering', !(await p2.evaluate(() => JSON.stringify(window.dataLayer || []))).includes('fla_lead_submitted'));
 // mobilbjælke og Inbox-plads
 await p2.evaluate(() => scrollTo(0, 2500)); await p2.waitForTimeout(600);
@@ -91,13 +91,13 @@ ok('Bjælke skjules ved indtastning', !(await p2.evaluate(() => document.querySe
 await c2.close();
 // reduced motion
 const c3 = await b.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' }); const p3 = await c3.newPage();
-await p3.goto(BASE, { waitUntil: 'networkidle' }); await p3.waitForTimeout(1500);
+await p3.goto(BASE, { waitUntil: 'networkidle' }); await p3.evaluate(() => document.querySelectorAll('[data-fla-fold]').forEach(f => { f.open = true; })); await p3.waitForTimeout(1500);
 ok('Reduced motion: film starter ikke', await p3.evaluate(() => { const v = document.querySelector('.fla-frame video'); return !v || v.paused; }));
-ok('Reduced motion: indhold synligt', await p3.evaluate(() => getComputedStyle(document.querySelector('.fla-sec__head .fla-h2')).opacity === '1'));
+ok('Reduced motion: indhold synligt', await p3.evaluate(() => getComputedStyle(document.querySelector('.fla-sec__head .fla-lead')).opacity === '1'));
 await c3.close();
 // uden JavaScript
 const c4 = await b.newContext({ viewport: { width: 390, height: 844 }, javaScriptEnabled: false }); const p4 = await c4.newPage();
-await p4.goto(BASE, { waitUntil: 'load' });
+await p4.goto(BASE, { waitUntil: 'load' }); await p4.evaluate(() => document.querySelectorAll('[data-fla-fold]').forEach(f => { f.open = true; }));
 ok('Uden JS: overskrifter synlige', await p4.evaluate(() => getComputedStyle(document.querySelector('#fla-chain-h')).opacity === '1'));
 ok('Uden JS: formular har required', (await p4.getAttribute('#fla-virk', 'required')) !== null);
 await c4.close();

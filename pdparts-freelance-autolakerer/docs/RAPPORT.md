@@ -122,7 +122,15 @@ INP kan ikke måles i Lighthouse. TBT er en lab-indikator for det. Den reelle IN
 ## 4b. Tilføjet efter lancering
 
 - **Sektion 07 · Hvem kommer ud til jer** (`sections/fla-about.liquid`), publiceret 12.12.2026. Personlig præsentation af Patrick Damsgaard med portræt, tekst i jeg-form og fakta om uddannelse, laksystemer, område og sprog. Alle oplysninger kommer fra ejeren selv. På portrættet er den sorte kant fjernet, og der er lagt et diskret PDParts-tryk på t-shirten efter ejerens ønske. Ansigt og baggrund er uændrede. Billedet ligger i Files som `pdparts-fla-patrick.jpg`. FAQ og kontakt er omnummereret til 08 og 09.
-- **Hovedmenu (12.12.2026):** Menupunktet "Freelance" peger nu på `/pages/freelance-autolakerer` i stedet for `/pages/freelance`. Det er gjort efter ejerens ønske. Kun det ene punkt er ændret, og alle 155 menupunkter er kontrolleret bagefter. Den gamle side `/pages/freelance` findes stadig, og projektarkivet linker fortsat til den.
+- **Hovedmenu (12.12.2026):** Menupunktet "Freelance" peger nu på `/pages/freelance-autolakerer` i stedet for `/pages/freelance`. Det er gjort efter ejerens ønske. Kun det ene punkt er ændret, og alle 155 menupunkter er kontrolleret bagefter. Den gamle side `/pages/freelance` findes stadig, og projektarkivet linker fortsat til den. (Se næste punkt: arkivet er nu skjult og omdirigeret.)
+- **Én landingsside med fold-ud-menuer (12.12.2026):** Efter ejerens ønske er der nu kun én side om freelance-autolakering.
+  - **Fold-ud:** Sektionerne 01–08 vises som fold-ud-overskrifter. Man trykker på overskriften (eller +-ikonet), og indholdet folder ud. Hero, kontakt og formular er altid åbne.
+  - **Teknik:** Snippets `fla-fold-open` og `fla-fold-close` bruger `<details>`/`<summary>`. Indholdet ligger stadig i HTML'en, så det kan læses af søgemaskiner og fungerer uden JavaScript.
+  - **Ankerlinks:** Links som `#fla-projekter` og `#fla-om` åbner automatisk den rigtige sektion, også fra annoncelinks.
+  - **Måling:** Hændelsen `fla_fold_open` sendes med sektionens id, uden personoplysninger.
+  - **Projektlinks:** Projektkort, lightbox, footer og brødkrumme linker ikke længere til de gamle projektsider.
+  - **Andre links i temaet:** Genvejen i headeren og forsidekortet peger nu på landingssiden.
+  - **Gamle sider:** De 13 synlige freelancesider (`/pages/freelance` og `/pages/freelance-…`) er skjulte, så de ikke længere er offentlige. Alle 16 gamle adresser har fået en 301-omdirigering til `/pages/freelance-autolakerer`.
 
 ## 5. Sådan går siden live
 

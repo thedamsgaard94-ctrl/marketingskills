@@ -6,7 +6,8 @@
   assign phone = s.phone | strip
   assign tel = phone | remove: ' ' | remove: '-'
 -%}
-<section class="fla-sec fla-sec--k0 fla-about" id="fla-om" aria-labelledby="fla-om-h">
+<section class="fla-sec fla-sec--k0 fla-about fla-fold-sec" id="fla-om" aria-labelledby="fla-om-h">
+  {% render 'fla-fold-open', ref: s.ref, title: s.heading, hid: 'fla-om-h' %}
   <div class="fla-wrap fla-about__grid">
     <figure class="fla-about__img fla-rv">
       {%- if s.image != blank -%}
@@ -15,8 +16,6 @@
       <figcaption><span>{{ s.name | escape }}</span><span>{{ s.role | escape }}</span></figcaption>
     </figure>
     <div class="fla-about__copy">
-      <p class="fla-ref fla-rv">{{ s.ref | escape }}</p>
-      <h2 class="fla-h2 fla-rv" id="fla-om-h" style="--d:80ms">{{ s.heading | escape }}</h2>
       <div class="fla-about__text fla-rv" style="--d:160ms">{{ s.text }}</div>
       <ul class="fla-facts fla-about__facts fla-rv" style="--d:220ms">
         {%- for i in (1..4) -%}
@@ -32,7 +31,8 @@
       {%- endif -%}
     </div>
   </div>
-</section>
+{% render 'fla-fold-close' %}
+  </section>
 
 {% schema %}
 {

@@ -1,0 +1,11 @@
+{%- comment -%}
+  Åbner en fold-ud-sektion. Overskriften er en <summary>, der foldes ud ved tryk.
+  Lukkes med {% render 'fla-fold-close' %}. Indholdet ligger i HTML'en, også når det er foldet sammen.
+{%- endcomment -%}
+<details class="fla-fold" data-fla-fold>
+  <summary class="fla-fold__sum fla-wrap">
+    <span class="fla-ref">{{ ref | escape }}</span>
+    <h2 class="fla-fold__h" id="{{ hid }}">{{ title | escape }}</h2>
+    <span class="fla-fold__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+  </summary>
+  <div class="fla-fold__body">

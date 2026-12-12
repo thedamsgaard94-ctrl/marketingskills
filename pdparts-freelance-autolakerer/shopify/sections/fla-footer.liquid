@@ -4,7 +4,6 @@
     <nav aria-label="Øvrige sider">
       {%- for link in section.settings.menu.links -%}<a href="{{ link.url }}">{{ link.title | escape }}</a>{%- endfor -%}
       {%- if section.settings.menu == blank -%}
-        <a href="/pages/freelance">Alle freelanceprojekter</a>
         <a href="{{ routes.root_url }}">PDParts webshop</a>
         {%- if shop.privacy_policy -%}<a href="{{ shop.privacy_policy.url }}">Privatlivspolitik</a>{%- endif -%}
       {%- endif -%}

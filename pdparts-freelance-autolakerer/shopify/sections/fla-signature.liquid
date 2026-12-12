@@ -3,7 +3,9 @@
   og afslører det faktiske, uredigerede billede. Ingen efterbehandling af lakken.
 {%- endcomment -%}
 {%- assign s = section.settings -%}
-<section class="fla-sig" id="fla-kabinelys" data-fla-sig aria-labelledby="fla-sig-h">
+{%- assign sig_title = s.big1 | append: ' ' | append: s.big2 -%}
+<section class="fla-sig fla-fold-sec" id="fla-kabinelys" data-fla-sig aria-labelledby="fla-sig-h">
+  {% render 'fla-fold-open', ref: s.ref, title: sig_title, hid: 'fla-sig-h' %}
   <div class="fla-wrap fla-sig__stage">
     <div class="fla-sig__img">
       {%- if s.image != blank -%}
@@ -13,8 +15,7 @@
     <div class="fla-sig__veil" aria-hidden="true"></div>
     <div class="fla-sig__beam" aria-hidden="true"></div>
     <div class="fla-sig__copy">
-      <p class="fla-ref">{{ s.ref | escape }}</p>
-      <h2 class="fla-display fla-sig__big" id="fla-sig-h"><span>{{ s.big1 | escape }}</span><span>{{ s.big2 | escape }}</span></h2>
+      <p class="fla-display fla-sig__big" aria-hidden="true"><span>{{ s.big1 | escape }}</span><span>{{ s.big2 | escape }}</span></p>
       <p class="fla-lead">{{ s.lead | escape }}</p>
     </div>
     {%- assign rows = s.spec | newline_to_br | split: '<br />' -%}
@@ -41,7 +42,8 @@
       {%- endif -%}
     </div>
   </div>
-</section>
+{% render 'fla-fold-close' %}
+  </section>
 
 {% schema %}
 {

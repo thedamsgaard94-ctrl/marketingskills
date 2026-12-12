@@ -34,41 +34,32 @@ needs = [
 ]
 projects = [
     dict(key='udlejning', title='Udlejningsopgaver', sub='4 opgaver · i kundens lakafdeling', steps='Skadeslakering, Afdækning, 3-lag 46V, Løsdele',
-         note='Fire opgaver som indlejet autolakerer: grå VW (højre bagdør og bagskærm), hvid stationcar, metalramme samt forskærm og forkofanger i Soul Red Crystal Metallic 46V.',
-         link='/pages/freelance-udlejningsopgaver', cover=I('pdparts-fla-udl-46v-kofanger.webp'), video=V('pdparts-udlejning-46v-16x9.mp4'),
+         note='Fire opgaver som indlejet autolakerer: grå VW (højre bagdør og bagskærm), hvid stationcar, metalramme samt forskærm og forkofanger i Soul Red Crystal Metallic 46V.', cover=I('pdparts-fla-udl-46v-kofanger.webp'), video=V('pdparts-udlejning-46v-16x9.mp4'),
          image1=I('pdparts-fla-udl-vw-afdaekket.webp'), image2=I('pdparts-fla-udl-vw-farve.webp'), image3=I('pdparts-fla-udl-stationcar.webp'),
          image4=I('pdparts-fla-udl-metalramme.webp'), image5=I('pdparts-fla-udl-46v-klargjort.webp'), image6=I('pdparts-fla-udl-46v-faerdig.webp')),
     dict(key='porsche-911', title='Porsche 911', sub='Turbo-bagskærme · gul højglans', steps='Svejsning, Fuldspartling, Grunder, Lakering ind- og udvendigt',
-         note='Påsvejsede brede Turbo-bagskærme, fuldspartling af karrosseriet og lakering indvendigt og udvendigt i gul højglans.',
-         link='/pages/freelance-gul-hoejglanslakering', cover=I('af4e0033a116_pdparts-porsche-911-cover.jpg'), video=V('pdparts-freelance-porsche-911.mp4'),
+         note='Påsvejsede brede Turbo-bagskærme, fuldspartling af karrosseriet og lakering indvendigt og udvendigt i gul højglans.', cover=I('af4e0033a116_pdparts-porsche-911-cover.jpg'), video=V('pdparts-freelance-porsche-911.mp4'),
          image1=I('pdparts-freelance-911-01.webp'), image2=I('pdparts-freelance-911-05.webp'), image3=I('pdparts-freelance-911-07.webp'),
          image4=I('pdparts-freelance-911-10.webp'), image5=I('pdparts-freelance-911-13.webp'), image6=I('pdparts-freelance-911-14.webp')),
     dict(key='ford-mustang', title='Ford Mustang', sub='Afrensning · rød højglans', steps='Afrensning til bart stål, Epoxygrunder, Spartel, Lakering',
-         note='Den gamle lakopbygning blev fjernet på hele karrosseriet. Derefter epoxygrunder, spartel og profilslibning, fornyet epoxygrunder, rød baselak og klarlak.',
-         link='/pages/freelance-ford-mustang', cover=I('e8a03a3219b7_1000014269.webp'), video=V('pdparts-freelance-ford-mustang.mp4'),
+         note='Den gamle lakopbygning blev fjernet på hele karrosseriet. Derefter epoxygrunder, spartel og profilslibning, fornyet epoxygrunder, rød baselak og klarlak.', cover=I('e8a03a3219b7_1000014269.webp'), video=V('pdparts-freelance-ford-mustang.mp4'),
          image1=I('pdparts-fla-afrensning.webp'), image2=I('pdparts-fla-mustang-foer.webp'), image3=I('pdparts-fla-mustang-efter.webp'), image4=I('pdparts-fla-mustang-roed.webp')),
     dict(key='datsun-z', title='Datsun Z', sub='To biler · mørkegrøn', steps='Nedslibning, Epoxygrunder, Spartel, Fylder, Lakering',
-         note='Begge biler blev slebet ned og epoxygrundet før og efter spartling, derefter fylder, baselak og klarlak. Filmen viser forarbejdet.',
-         link='/pages/freelance-datsun-z', cover=I('8ff3b90f7538_pdparts-datsun-z-cover.jpg'), video=V('pdparts-freelance-datsun-z.mp4'),
+         note='Begge biler blev slebet ned og epoxygrundet før og efter spartling, derefter fylder, baselak og klarlak. Filmen viser forarbejdet.', cover=I('8ff3b90f7538_pdparts-datsun-z-cover.jpg'), video=V('pdparts-freelance-datsun-z.mp4'),
          image1=I('pdparts-fla-datsun-nedslibning.webp'), image2=I('pdparts-fla-datsun-groen.webp')),
     dict(key='toyota-mr2', title='Toyota MR2', sub='Tofarvet · rød og sort', steps='Afdækning, Spartel, Fylder, Tofarvet lakering',
-         note='Karrosseri og løsdele klargjort til tofarvet lakering: spartling, fylder, rød og sort baselak samt klarlak.',
-         link='/pages/freelance-toyota-mr2', cover=I('2b50470bbb31_pdparts-toyota-mr2-cover.jpg'), video=V('pdparts-freelance-toyota-mr2.mp4'),
+         note='Karrosseri og løsdele klargjort til tofarvet lakering: spartling, fylder, rød og sort baselak samt klarlak.', cover=I('2b50470bbb31_pdparts-toyota-mr2-cover.jpg'), video=V('pdparts-freelance-toyota-mr2.mp4'),
          image1=I('pdparts-freelance-mr2-01.webp'), image2=I('pdparts-freelance-mr2-03.webp'), image3=I('pdparts-freelance-mr2-05.webp'),
          image4=I('pdparts-freelance-mr2-07.webp'), image5=I('pdparts-freelance-mr2-09.webp')),
     dict(key='gm-perlemor', title='GM', sub='Hvid 3-lags perlemor', steps='Rustreparation, Epoxygrunder, Spartel, 3-lag perlemor',
-         note='Rustskader udbedret og epoxygrundet. Efter spartel og fylder: grundfarve, effektlag og klarlak i hvid perlemor.',
-         link='/pages/freelance-store-hvide-lakflader', cover=I('pdparts-fla-gm-perlemor.webp'), video=V('pdparts-freelance-gm-hvid-perlemor.mp4')),
+         note='Rustskader udbedret og epoxygrundet. Efter spartel og fylder: grundfarve, effektlag og klarlak i hvid perlemor.', cover=I('pdparts-fla-gm-perlemor.webp'), video=V('pdparts-freelance-gm-hvid-perlemor.mp4')),
     dict(key='bmw', title='BMW', sub='Rød højglans', steps='Slibning, Spartel, Baselak, Klarlak',
-         note='Slibning af den eksisterende lak, spartling og lakering med rød baselak og klarlak. Fotograferet inden slutmontering.',
-         link='/pages/freelance-bmw-roed-hoejglans', cover=I('36e56450388f_1000017415.webp'), image1=I('pdparts-fla-bmw-side.webp')),
+         note='Slibning af den eksisterende lak, spartling og lakering med rød baselak og klarlak. Fotograferet inden slutmontering.', cover=I('36e56450388f_1000017415.webp'), image1=I('pdparts-fla-bmw-side.webp')),
     dict(key='veteranbil', title='Klassisk veteranbil', sub='Sort uni', steps='Spartel, Fylder, Sort unilak',
-         note='Karrosseriet var grundet i sort ved modtagelsen. Opgaven omfattede spartling, slibning, fylder og lakering i sort uni.',
-         link='/pages/freelance-veteranbil', cover=I('e5ee9e8d3d4e_1000005302.webp'), video=V('pdparts-freelance-veteranbil.mp4'),
+         note='Karrosseriet var grundet i sort ved modtagelsen. Opgaven omfattede spartling, slibning, fylder og lakering i sort uni.', cover=I('e5ee9e8d3d4e_1000005302.webp'), video=V('pdparts-freelance-veteranbil.mp4'),
          image1=I('pdparts-fla-veteran-grundet.webp'), image2=I('pdparts-fla-veteran-sort.webp')),
     dict(key='jetski', title='Sea-Doo jetski', sub='Nedslibning · grå grunder', steps='Nedslibning, Grunder',
-         note='Billeder og film viser nedslibning og grå grunder – ikke den færdige lakering.',
-         link='/pages/freelance-jetski', cover=I('pdparts-fla-jetski-grunder.webp'), video=V('pdparts-jetski-grunder.mp4')),
+         note='Billeder og film viser nedslibning og grå grunder – ikke den færdige lakering.', cover=I('pdparts-fla-jetski-grunder.webp'), video=V('pdparts-jetski-grunder.mp4')),
 ]
 seq = [
     dict(image=I('pdparts-freelance-911-01.webp'), phase='Udgangspunkt', title='Adskilt karrosseri på drejestativ', text='Karrosseriet monteres på drejestativ, så alle flader – også bund og vanger – kan bearbejdes.', stamp='911 · drejestativ'),
@@ -102,8 +93,8 @@ S['hero'] = {'type': 'fla-hero', 'settings': {'variant': 'a', 'poster': I('pdpar
 b, o = blocks('step', chain); S['chain'] = {'type': 'fla-chain', 'blocks': b, 'block_order': o, 'settings': {}}
 b, o = blocks('need', needs); S['needs'] = {'type': 'fla-needs', 'blocks': b, 'block_order': o, 'settings': {}}
 S['signature'] = {'type': 'fla-signature', 'settings': {'image': I('pdparts-fla-udl-46v-faerdig.webp'), 'thumb1': I('pdparts-fla-udl-46v-klargjort.webp'), 'thumb2': I('pdparts-fla-udl-46v-kofanger.webp')}}
-b, o = blocks('project', projects); S['projects'] = {'type': 'fla-projects', 'blocks': b, 'block_order': o, 'settings': {'all_link': '/pages/freelance'}}
-b, o = blocks('stage', seq); S['sequence'] = {'type': 'fla-sequence', 'blocks': b, 'block_order': o, 'settings': {'link': '/pages/freelance-gul-hoejglanslakering'}}
+b, o = blocks('project', projects); S['projects'] = {'type': 'fla-projects', 'blocks': b, 'block_order': o, 'settings': {}}
+b, o = blocks('stage', seq); S['sequence'] = {'type': 'fla-sequence', 'blocks': b, 'block_order': o, 'settings': {}}
 S['compare'] = {'type': 'fla-compare', 'settings': {'before': I('pdparts-fla-mustang-foer.webp'), 'after': I('pdparts-fla-mustang-efter.webp'), 'pair1': I('pdparts-fla-udl-vw-afdaekket.webp'), 'pair2': I('pdparts-fla-udl-vw-farve.webp')}}
 S['about'] = {'type': 'fla-about', 'settings': {
     'image': I('pdparts-fla-patrick.jpg'),

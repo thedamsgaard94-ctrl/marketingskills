@@ -564,3 +564,26 @@ html.fla-lock,html.fla-lock body{overflow:hidden}
 .fla-about__facts li:nth-child(odd){padding-left:0;border-left:0}
 .fla-about__facts li:nth-child(n+3){border-top:1px solid var(--line);margin-top:16px}
 @media (max-width:640px){.fla-about__facts{grid-template-columns:1fr}.fla-about__facts li{padding-left:0;border-left:0}}
+
+/* ---------- fold-ud-sektioner ---------- */
+.fla-fold-sec{padding-block:0}
+.fla-fold{border-top:1px solid var(--line)}
+.fla-fold__sum{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"ref ico" "h ico";align-items:center;column-gap:20px;row-gap:8px;padding-block:clamp(22px,3vw,36px);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fla-fold__sum::-webkit-details-marker{display:none}
+.fla-fold__sum .fla-ref{grid-area:ref}
+.fla-fold__h{grid-area:h;margin:0;font-family:var(--f-display);font-weight:800;text-transform:uppercase;letter-spacing:-.015em;line-height:1;font-size:clamp(1.35rem,3.1vw,2.5rem);color:var(--w);transition:color .2s}
+.fla-fold__ico{grid-area:ico;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line-2);color:var(--o);transition:transform .35s var(--ease),background-color .25s,border-color .25s,color .25s}
+.fla-fold__ico svg{width:22px;height:22px}
+.fla-fold[open]>.fla-fold__sum .fla-fold__ico{transform:rotate(45deg);background:var(--o);border-color:var(--o);color:var(--on-o)}
+.fla-fold__sum:focus-visible{outline:2px solid var(--o-hi);outline-offset:-2px}
+@media (hover:hover) and (pointer:fine){
+  .fla-fold__sum:hover .fla-fold__h{color:var(--o-hi)}
+  .fla-fold__sum:hover .fla-fold__ico{border-color:var(--o)}
+}
+.fla-fold__body{padding-bottom:clamp(56px,8vw,128px)}
+.fla-fold__body>.fla-wrap>.fla-sec__head:first-child,.fla-fold__body>.fla-wrap:first-child{padding-top:0}
+.fla-sig .fla-fold__body{padding-bottom:0}
+.fla-fold[open]>.fla-fold__body{animation:fla-fold-in .45s var(--ease)}
+@keyframes fla-fold-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fla-fold[open]>.fla-fold__body{animation:none}.fla-fold__ico{transition:none}}
+.fla-fold-sec,#fla-kontakt,#fla-formular{scroll-margin-top:var(--hdr,72px)}

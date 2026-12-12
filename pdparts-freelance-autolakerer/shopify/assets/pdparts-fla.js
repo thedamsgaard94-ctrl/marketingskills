@@ -171,6 +171,7 @@
     function upd() {
       ticking = false;
       var r = stage.getBoundingClientRect(), vh = w.innerHeight;
+      if (!r.height) return; // sammenfoldet sektion: vent til den åbnes
       // 0 når toppen af scenen rammer bunden af skærmen; 1 når scenen er centreret lidt over midten
       var p = (vh - r.top) / (vh * 0.95);
       p = Math.max(0, Math.min(1, p));
@@ -195,6 +196,7 @@
       if (prev) prev.addEventListener('click', function () { rail.scrollBy({ left: -step(), behavior: reduced ? 'auto' : 'smooth' }); });
       if (next) next.addEventListener('click', function () { rail.scrollBy({ left: step(), behavior: reduced ? 'auto' : 'smooth' }); });
       rail.addEventListener('scroll', function () { requestAnimationFrame(upd); }, { passive: true });
+      w.addEventListener('resize', upd);
       upd();
     }
     var lb = d.querySelector('[data-fla-lb]');
@@ -234,6 +236,7 @@
     d.querySelectorAll('[data-fla-jump]').forEach(function (b) {
       b.addEventListener('click', function () {
         var o = d.querySelector('[data-fla-project="' + b.getAttribute('data-fla-jump') + '"] [data-fla-open]');
+        var pf = d.querySelector('#fla-projekter [data-fla-fold]'); if (pf && !pf.open) pf.open = true;
         if (o) open(o); else { var p = d.getElementById('fla-projekter'); if (p) p.scrollIntoView(); }
       });
     });
@@ -350,6 +353,38 @@
     });
     var t0 = Date.now();
     form.setAttribute('novalidate', '');
+  })();
+
+  /* ---------- fold-ud-sektioner ---------- */
+  (function () {
+    var folds = d.querySelectorAll('[data-fla-fold]');
+    if (!folds.length) return;
+    function openFor(hash) {
+      if (!hash || hash.length < 2) return;
+      var t; try { t = d.getElementById(decodeURIComponent(hash.slice(1))); } catch (e) { return; }
+      if (!t) return;
+      var f = t.closest('[data-fla-fold]') || t.querySelector('[data-fla-fold]');
+      if (f && !f.open) f.open = true;
+    }
+    folds.forEach(function (f) {
+      f.addEventListener('toggle', function () {
+        if (!f.open) return;
+        var sec = f.closest('section');
+        // lad mål og scrolleffekter regne om, nu hvor indholdet er synligt
+        w.dispatchEvent(new Event('resize'));
+        track('fla_fold_open', { section: sec ? sec.id : '' });
+      });
+    });
+    d.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href^="#"]');
+      if (a) openFor(a.getAttribute('href'));
+    }, true);
+    w.addEventListener('hashchange', function () { openFor(w.location.hash); });
+    openFor(w.location.hash);
+    if (w.location.hash) {
+      var t = d.getElementById(w.location.hash.slice(1));
+      if (t) setTimeout(function () { t.scrollIntoView(); }, 0);
+    }
   })();
 
   /* ---------- fast kontaktbjælke (mobil) ---------- */

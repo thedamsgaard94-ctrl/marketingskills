@@ -3,11 +3,10 @@
   justeret med beskæring og skalering. Ikke-sammenlignelige par vises side om side.
 {%- endcomment -%}
 {%- assign s = section.settings -%}
-<section class="fla-sec fla-sec--k1" id="fla-sammenlign" aria-labelledby="fla-cmp-h">
+<section class="fla-sec fla-sec--k1 fla-fold-sec" id="fla-sammenlign" aria-labelledby="fla-cmp-h">
+  {% render 'fla-fold-open', ref: s.ref, title: s.heading, hid: 'fla-cmp-h' %}
   <div class="fla-wrap">
     <div class="fla-sec__head">
-      <p class="fla-ref fla-rv">{{ s.ref | escape }}</p>
-      <h2 class="fla-h2 fla-rv" id="fla-cmp-h" style="--d:80ms">{{ s.heading | escape }}</h2>
       <p class="fla-lead fla-rv" style="--d:160ms">{{ s.lead | escape }}</p>
     </div>
     <div class="fla-cmp__grid">
@@ -41,7 +40,8 @@
       </div>
     </div>
   </div>
-</section>
+{% render 'fla-fold-close' %}
+  </section>
 
 {% schema %}
 {

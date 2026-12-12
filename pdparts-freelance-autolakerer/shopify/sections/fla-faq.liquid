@@ -1,9 +1,8 @@
 {%- assign s = section.settings -%}
-<section class="fla-sec fla-sec--k2" id="fla-faq" aria-labelledby="fla-faq-h">
+<section class="fla-sec fla-sec--k2 fla-fold-sec" id="fla-faq" aria-labelledby="fla-faq-h">
+  {% render 'fla-fold-open', ref: s.ref, title: s.heading, hid: 'fla-faq-h' %}
   <div class="fla-wrap fla-faq__grid">
     <div class="fla-faq__intro">
-      <p class="fla-ref fla-rv">{{ s.ref | escape }}</p>
-      <h2 class="fla-h2 fla-rv" id="fla-faq-h" style="--d:80ms;margin-top:18px">{{ s.heading | escape }}</h2>
       {%- if s.text != blank -%}<p class="fla-lead fla-rv" style="--d:160ms;margin-top:20px">{{ s.text | escape }}</p>{%- endif -%}
     </div>
     <div class="fla-faq__list">
@@ -15,7 +14,8 @@
       {%- endfor -%}
     </div>
   </div>
-</section>
+{% render 'fla-fold-close' %}
+  </section>
 {%- if section.blocks.size > 0 -%}
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
