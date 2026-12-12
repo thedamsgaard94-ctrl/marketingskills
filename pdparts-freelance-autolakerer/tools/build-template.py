@@ -105,6 +105,16 @@ S['signature'] = {'type': 'fla-signature', 'settings': {'image': I('pdparts-fla-
 b, o = blocks('project', projects); S['projects'] = {'type': 'fla-projects', 'blocks': b, 'block_order': o, 'settings': {'all_link': '/pages/freelance'}}
 b, o = blocks('stage', seq); S['sequence'] = {'type': 'fla-sequence', 'blocks': b, 'block_order': o, 'settings': {'link': '/pages/freelance-gul-hoejglanslakering'}}
 S['compare'] = {'type': 'fla-compare', 'settings': {'before': I('pdparts-fla-mustang-foer.webp'), 'after': I('pdparts-fla-mustang-efter.webp'), 'pair1': I('pdparts-fla-udl-vw-afdaekket.webp'), 'pair2': I('pdparts-fla-udl-vw-farve.webp')}}
+S['about'] = {'type': 'fla-about', 'settings': {
+    'image': I('pdparts-fla-patrick.jpg'),
+    'text': ('<p>Jeg er udlært autolakerer og har ti års erfaring fra faget. Når I lejer en autolakerer gennem PDParts, er det mig, der møder op i jeres lakafdeling.</p>'
+             '<p>Jeg valgte at blive freelancer, fordi jeg trives med nye udfordringer, nye mennesker og et godt samarbejde. Ingen værksteder gør tingene helt ens – og netop det sætter jeg pris på. '
+             'Hos hver ny kunde lærer jeg noget, og jeg tager gerne de erfaringer med ind i jeres hverdag, så vi sammen kan finde de steder, hvor arbejdet kan gøres smartere.</p>'
+             '<p><strong>Jeg arbejder efter jeres procedurer og jeres laksystem – og siger det højt, hvis jeg ser noget, der kan optimeres.</strong></p>'),
+    'fact1_text': 'Udlært autolakerer med 10 års erfaring',
+    'fact2_text': 'Erfaring med PPG og Spies Hecker',
+    'fact3_text': 'Kører ud fra Randers. Opgaver over 70 km væk aftales med overnatning',
+}}
 b, o = blocks('qa', [dict(question=q, answer=f'<p>{a}</p>') for q, a in faq]); S['faq'] = {'type': 'fla-faq', 'blocks': b, 'block_order': o, 'settings': {}}
 b, o = blocks('step', steps); S['contact'] = {'type': 'fla-contact', 'blocks': b, 'block_order': o, 'settings': {}}
 S['footer'] = {'type': 'fla-footer', 'settings': {}}

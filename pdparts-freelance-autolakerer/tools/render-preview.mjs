@@ -13,6 +13,7 @@ const MEDIA = path.join(OUT, 'media');
 
 // Alt-tekster som i Shopify Files (hentet via Admin API)
 const ALT = {
+  'pdparts-fla-patrick.jpg': 'Patrick Damsgaard, udlært autolakerer hos PDParts, på et værksted',
   'pdparts-fla-hero-poster.webp': 'Rød højglans med lysrefleksioner fra sprøjtekabinen på Ford Mustang-karrosseridel',
   'pdparts-fla-afrensning.webp': 'Ford Mustang afrenset til bart stål',
   'pdparts-fla-bmw-side.webp': 'BMW i rød højglans fotograferet i dagslys inden slutmontering',
