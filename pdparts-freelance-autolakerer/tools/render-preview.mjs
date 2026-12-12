@@ -155,6 +155,7 @@ async function build(file, formState) {
     page_title: 'Lej en autolakerer til jeres lakafdeling | PDParts', page_description: '', images,
     settings: { type_heading_font: {}, type_body_font: {} },
   };
+  engine.options.globals = globals; // som i Shopify: globale objekter (page, shop …) kan ses i snippets
   let body = '';
   for (const id of tpl.order) body += await renderSection(id, tpl.sections[id], globals) + '\n';
   const layout = fs.readFileSync(path.join(THEME, 'layout', tpl.layout + '.liquid'), 'utf8');
