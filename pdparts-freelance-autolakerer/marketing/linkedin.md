@@ -62,14 +62,25 @@ Målgruppen bliver lille i Danmark. Brug derfor Audience Expansion med omtanke, 
 
 ## Personligt opslag (jeg-form, fra ejeren)
 
-> På en af mine udlejningsopgaver stod jeg i en andens lakafdeling.
->
-> Ikke for at overtage noget – men fordi de manglede en autolakerer. Jeg tog en forskærm på bilen og en forkofanger på stativ i Soul Red Crystal Metallic 46V. Tre lag, deres kabine, deres laksystem, deres procedurer.
->
-> Det er den måde, jeg gerne vil arbejde på: ind, tage det led der mangler, og ud igen, når planen kører.
->
-> Jeg har samlet billeder og film fra mine opgaver – fra afrensning til bart stål på en Mustang til gul højglans på en Porsche 911 – på én side. Hvis I mangler en autolakerer i en periode, så ring på 52 90 73 67.
->
-> [link]
+**Billede:** `marketing/grafik/pdparts-fla-patrick.jpg` (portrættet fra kampagnesiden). Du kan også bruge filmen `marketing/video/pdparts-fla-15s-A-akut-4x5.mp4`.
 
-*Tilpas formuleringerne, så de lyder som dig.*
+> Hej, jeg hedder Patrick Damsgaard. 👋
+>
+> Jeg er udlært autolakerer og har ti års erfaring fra faget. I dag arbejder jeg som freelance autolakerer gennem PDParts, og når et værksted lejer en autolakerer hos mig, er det mig, der møder op i lakafdelingen.
+>
+> Jeg valgte freelance, fordi jeg trives med nye udfordringer, nye mennesker og et godt samarbejde. Jeg kommer godt ud af det med alle – uanset personlighed og nationalitet – og taler både dansk og engelsk. Har I lærlinge eller nye kolleger, forklarer jeg gerne, hvordan og hvorfor jeg gør, som jeg gør. Tålmodigheden er i orden.
+>
+> Ingen værksteder gør tingene helt ens, og netop det sætter jeg pris på. Hos hver ny kunde lærer jeg noget. På en af mine seneste udlejningsopgaver tog jeg en forskærm på bilen og en forkofanger på stativ i Soul Red Crystal Metallic 46V. Det var tre lag i deres kabine, med deres laksystem og efter deres procedurer.
+>
+> Sådan vil jeg gerne arbejde: ind, tage det led, der mangler, og ud igen, når planen kører. Og så siger jeg det højt, hvis jeg ser noget, der kan gøres smartere.
+>
+> 🔧 Erfaring med PPG og Spies Hecker
+> 📍 Kører ud fra Randers (over 70 km aftales med overnatning)
+> 📞 52 90 73 67
+>
+> Mangler I en autolakerer i en periode – til ferie, sygdom eller travle uger? Se mine opgaver og skriv til mig her:
+> https://pdparts.dk/pages/freelance-autolakerer?utm_source=linkedin&utm_medium=organic&utm_campaign=fla-personlig
+>
+> #autolakerer #lakering #skadecenter #værksted #freelance
+
+*Tip: LinkedIn viser kun de første 2–3 linjer, før man trykker "se mere". Første linje skal derfor fange læseren. Hvis linket i selve opslaget giver for lidt rækkevidde, så sæt det i første kommentar i stedet.*
