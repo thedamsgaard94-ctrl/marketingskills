@@ -117,7 +117,7 @@ INP kan ikke måles i Lighthouse. TBT er en lab-indikator for det. Den reelle IN
 8. **Billedkvalitet:** Se kreativ direktør ovenfor. Der er ikke opskaleret med AI og ikke retoucheret.
 9. **Jetski:** Der findes ingen billeder af en færdig lakering, og siden viser kun nedslibning og grå grunder.
 10. **Alternativ visning:** `/pages/freelance?view=freelance-autolakerer` gengiver kampagnen med noindex. Den bruges kun til preview.
-11. **OG-billede:** Uden en separat `pdparts-fla-og.jpg` i Files bruges plakatbilledet, som er 4:5. Til delinger på LinkedIn og Facebook er `marketing/grafik/pdparts-fla-A-akut-linkedin-1200x627.jpg` bedre. Upload det som `pdparts-fla-og.jpg`, så bruges det automatisk.
+11. **OG-billede:** Uploadet 12.12.2026. `marketing/grafik/pdparts-fla-A-akut-linkedin-1200x627.jpg` ligger i Files som `pdparts-fla-og.jpg` (1200×627, med alt-tekst). Siden bruger det nu som og:image, og det er kontrolleret live.
 
 ## 5. Sådan går siden live
 
