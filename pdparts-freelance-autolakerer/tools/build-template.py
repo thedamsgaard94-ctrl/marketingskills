@@ -108,12 +108,14 @@ S['compare'] = {'type': 'fla-compare', 'settings': {'before': I('pdparts-fla-mus
 S['about'] = {'type': 'fla-about', 'settings': {
     'image': I('pdparts-fla-patrick.jpg'),
     'text': ('<p>Jeg er udlært autolakerer og har ti års erfaring fra faget. Når I lejer en autolakerer gennem PDParts, er det mig, der møder op i jeres lakafdeling.</p>'
-             '<p>Jeg valgte at blive freelancer, fordi jeg trives med nye udfordringer, nye mennesker og et godt samarbejde. Ingen værksteder gør tingene helt ens – og netop det sætter jeg pris på. '
-             'Hos hver ny kunde lærer jeg noget, og jeg tager gerne de erfaringer med ind i jeres hverdag, så vi sammen kan finde de steder, hvor arbejdet kan gøres smartere.</p>'
+             '<p>Jeg valgte at blive freelancer, fordi jeg trives med nye udfordringer, nye mennesker og et godt samarbejde. Jeg kommer godt ud af det med alle – uanset personlighed og nationalitet. '
+             'Har I lærlinge eller nye kolleger, forklarer jeg gerne, hvordan og hvorfor jeg gør, som jeg gør. Tålmodigheden er i orden.</p>'
+             '<p>Ingen værksteder gør tingene helt ens – og netop det sætter jeg pris på. Hos hver ny kunde lærer jeg noget, og jeg tager gerne de erfaringer med ind i jeres hverdag, så vi sammen kan finde de steder, hvor arbejdet kan gøres smartere.</p>'
              '<p><strong>Jeg arbejder efter jeres procedurer og jeres laksystem – og siger det højt, hvis jeg ser noget, der kan optimeres.</strong></p>'),
     'fact1_text': 'Udlært autolakerer med 10 års erfaring',
     'fact2_text': 'Erfaring med PPG og Spies Hecker',
     'fact3_text': 'Kører ud fra Randers. Opgaver over 70 km væk aftales med overnatning',
+    'fact4_text': 'Dansk og engelsk',
 }}
 b, o = blocks('qa', [dict(question=q, answer=f'<p>{a}</p>') for q, a in faq]); S['faq'] = {'type': 'fla-faq', 'blocks': b, 'block_order': o, 'settings': {}}
 b, o = blocks('step', steps); S['contact'] = {'type': 'fla-contact', 'blocks': b, 'block_order': o, 'settings': {}}

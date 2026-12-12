@@ -560,3 +560,7 @@ html.fla-lock,html.fla-lock body{overflow:hidden}
   .fla-about__facts{grid-template-columns:1fr}
   .fla-about__facts li+li{padding-left:0;border-left:0;border-top:1px solid var(--line);margin-top:16px}
 }
+.fla-about__facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fla-about__facts li:nth-child(odd){padding-left:0;border-left:0}
+.fla-about__facts li:nth-child(n+3){border-top:1px solid var(--line);margin-top:16px}
+@media (max-width:640px){.fla-about__facts{grid-template-columns:1fr}.fla-about__facts li{padding-left:0;border-left:0}}
