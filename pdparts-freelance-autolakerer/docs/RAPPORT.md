@@ -124,6 +124,6 @@ INP kan ikke måles i Lighthouse. TBT er en lab-indikator for det. Den reelle IN
 1. ~~Publicér temaversionen.~~ Udført 12.12.2026.
 2. ~~Sæt siden til Synlig.~~ Udført 12.12.2026.
 3. Rediger fremover i Theme Editor: Online Store › Temaer › *PDParts2022* › Tilpas › Sider › *page.freelance-autolakerer*.
-4. ~~Send en testforespørgsel.~~ Udført 12.12.2026. Kontrollér fremover, at mailen Den skal indeholde Henvendelse, Hero-version, Kilde og de valgte opgavetyper.
+4. ~~Send en testforespørgsel.~~ Udført 12.12.2026. Mailen skal indeholde Henvendelse, Hero-version, Kilde og de valgte opgavetyper.
 5. Indsæt custom pixlen (se `docs/maaleplan.md`), og test hændelserne.
 6. Opret annoncer efter `marketing/`. Sæt budget først, når du har besluttet det.
