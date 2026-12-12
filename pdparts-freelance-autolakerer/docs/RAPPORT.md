@@ -119,6 +119,10 @@ INP kan ikke måles i Lighthouse. TBT er en lab-indikator for det. Den reelle IN
 10. **Alternativ visning:** `/pages/freelance?view=freelance-autolakerer` gengiver kampagnen med noindex. Den bruges kun til preview.
 11. **OG-billede:** Uploadet 12.12.2026. `marketing/grafik/pdparts-fla-A-akut-linkedin-1200x627.jpg` ligger i Files som `pdparts-fla-og.jpg` (1200×627, med alt-tekst). Siden bruger det nu som og:image, og det er kontrolleret live.
 
+## 4b. Tilføjet efter lancering
+
+- **Sektion 07 · Hvem kommer ud til jer** (`sections/fla-about.liquid`), publiceret 12.12.2026. Personlig præsentation af Patrick Damsgaard med portræt, tekst i jeg-form og fakta om uddannelse, laksystemer, område og sprog. Alle oplysninger kommer fra ejeren selv. På portrættet er den sorte kant fjernet, og der er lagt et diskret PDParts-tryk på t-shirten efter ejerens ønske. Ansigt og baggrund er uændrede. Billedet ligger i Files som `pdparts-fla-patrick.jpg`. FAQ og kontakt er omnummereret til 08 og 09.
+
 ## 5. Sådan går siden live
 
 1. ~~Publicér temaversionen.~~ Udført 12.12.2026.
